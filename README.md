@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # TPM Operations Dashboard
 
 Local project management interface for:
@@ -20,3 +21,7 @@ Then open `http://localhost:3000`.
 
 - App state: `data/state.json`
 - Meeting minutes files: `meetings/*.md`
+=======
+# PM_Hub_V2
+Cursor AI developed PM Dashboard to track D2D activities
+>>>>>>> 0a44d70c80c13a96e2ed1f803e8844bf1a138578
