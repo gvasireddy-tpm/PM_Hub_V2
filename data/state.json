@@ -1,0 +1,163 @@
+{
+  "projects": [
+    {
+      "id": "project-1776687245744-2z13y",
+      "name": "SAP BTP AI Automation",
+      "owner": "Dhruv",
+      "startDate": "0026-04-15",
+      "endDate": "2026-10-30",
+      "status": "Active",
+      "notes": ""
+    },
+    {
+      "id": "project-1776687313555-7231o",
+      "name": "Osprey",
+      "owner": "Nalluri Bhargav",
+      "startDate": "2026-04-17",
+      "endDate": "2026-10-31",
+      "status": "Active",
+      "notes": ""
+    },
+    {
+      "id": "project-1776687386938-42vw3",
+      "name": "Joule for Developer",
+      "owner": "Jaya Prakash",
+      "startDate": "2026-02-02",
+      "endDate": "2026-08-15",
+      "status": "Active",
+      "notes": "Already with TQ for Approval"
+    },
+    {
+      "id": "project-1776687440543-0ioia",
+      "name": "Kyma",
+      "owner": "Mahesh Ramineni",
+      "startDate": "2026-03-09",
+      "endDate": "2026-08-15",
+      "status": "Active",
+      "notes": "Kubernetes related activity"
+    },
+    {
+      "id": "project-1776687483998-1zjdc",
+      "name": "Dynatrace",
+      "owner": "Tripti",
+      "startDate": "2026-01-01",
+      "endDate": "2026-12-31",
+      "status": "Active",
+      "notes": ""
+    }
+  ],
+  "tasks": [
+    {
+      "id": "task-1776703625785-vkw16",
+      "projectId": "project-1776687245744-2z13y",
+      "title": "Dhruv Challenges",
+      "assignee": "Dhruv",
+      "dueDate": "2026-04-20",
+      "status": "open"
+    },
+    {
+      "id": "task-1776703647142-zfd54",
+      "projectId": "project-1776687386938-42vw3",
+      "title": "TQ Approval",
+      "assignee": "Rayudu",
+      "dueDate": "2026-04-20",
+      "status": "in_progress"
+    },
+    {
+      "id": "task-1776703671262-8o1xb",
+      "projectId": "project-1776687440543-0ioia",
+      "title": "Mahesh to add dev to call",
+      "assignee": "Mahesh",
+      "dueDate": "2026-04-20",
+      "status": "closed"
+    },
+    {
+      "id": "task-1776777809388-nt0ic",
+      "projectId": "project-1776687245744-2z13y",
+      "title": "JIRA dashboard creation",
+      "assignee": "Goda",
+      "dueDate": "2026-04-21",
+      "status": "closed"
+    },
+    {
+      "id": "task-1776778886560-yhmu5",
+      "projectId": "project-1776687245744-2z13y",
+      "title": "Architectural diagram preparation",
+      "assignee": "Dhruv",
+      "dueDate": "2026-04-21",
+      "status": "in_progress"
+    },
+    {
+      "id": "task-1776779822597-zopql",
+      "projectId": "project-1776687245744-2z13y",
+      "title": "Identify epics, user stories and tasks",
+      "assignee": "Goda",
+      "dueDate": "2026-04-22",
+      "status": "in_progress"
+    },
+    {
+      "id": "task-1776782261468-htd1t",
+      "projectId": "project-1776687245744-2z13y",
+      "title": "Reverse KT",
+      "assignee": "Junaid",
+      "dueDate": "2026-04-20",
+      "status": "closed"
+    },
+    {
+      "id": "task-1776782306254-et58j",
+      "projectId": "project-1776687245744-2z13y",
+      "title": "Work on the feedback from reverse KT",
+      "assignee": "Dhruv",
+      "dueDate": "2026-04-22",
+      "status": "in_progress"
+    },
+    {
+      "id": "task-1776782975780-q9bt8",
+      "projectId": "project-1776687245744-2z13y",
+      "title": "Identify the team capabilities",
+      "assignee": "Dhruv and Safa",
+      "dueDate": "2026-04-22",
+      "status": "open"
+    },
+    {
+      "id": "task-1776783008367-xm2u5",
+      "projectId": "project-1776687245744-2z13y",
+      "title": "Assign Tasks to team",
+      "assignee": "Dhruv",
+      "dueDate": "2026-04-24",
+      "status": "open"
+    },
+    {
+      "id": "task-1776783127776-vr3up",
+      "projectId": "project-1776687245744-2z13y",
+      "title": "Identify Tools & Technology",
+      "assignee": "Dhruv & Safa",
+      "dueDate": "2026-04-22",
+      "status": "open"
+    },
+    {
+      "id": "task-1776783167699-y899i",
+      "projectId": "project-1776687245744-2z13y",
+      "title": "Access requests for Team",
+      "assignee": "Everyone",
+      "dueDate": "2026-04-22",
+      "status": "open"
+    }
+  ],
+  "checklists": [],
+  "reminders": [
+    {
+      "id": "reminder-1776783066387-syg43",
+      "projectId": "project-1776687245744-2z13y",
+      "title": "Target to start development by 24-ASpr",
+      "owner": "Dhruv",
+      "dueDate": "2026-04-24",
+      "frequency": "none",
+      "status": "open",
+      "lastCompletedOn": ""
+    }
+  ],
+  "risks": [],
+  "dependencies": [],
+  "escalations": []
+}

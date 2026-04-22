@@ -1,0 +1,195 @@
+const http = require("http");
+const fs = require("fs");
+const path = require("path");
+const { URL } = require("url");
+
+const PORT = process.env.PORT || 3000;
+const ROOT = __dirname;
+const PUBLIC_DIR = path.join(ROOT, "public");
+const DATA_DIR = path.join(ROOT, "data");
+const MEETING_DIR = path.join(ROOT, "meetings");
+const DATA_FILE = path.join(DATA_DIR, "state.json");
+
+if (!fs.existsSync(DATA_DIR)) fs.mkdirSync(DATA_DIR, { recursive: true });
+if (!fs.existsSync(MEETING_DIR)) fs.mkdirSync(MEETING_DIR, { recursive: true });
+
+const defaultState = {
+  projects: [
+    {
+      id: "project-1",
+      name: "Sample Project",
+      owner: "TPM",
+      startDate: "",
+      endDate: "",
+      status: "Active",
+      notes: ""
+    }
+  ],
+  tasks: [],
+  checklists: [],
+  reminders: [],
+  risks: [],
+  dependencies: [],
+  escalations: []
+};
+
+function ensureStateFile() {
+  if (!fs.existsSync(DATA_FILE)) {
+    fs.writeFileSync(DATA_FILE, JSON.stringify(defaultState, null, 2), "utf8");
+  }
+}
+
+function readState() {
+  ensureStateFile();
+  const raw = fs.readFileSync(DATA_FILE, "utf8");
+  try {
+    const parsed = JSON.parse(raw);
+    return {
+      ...defaultState,
+      ...parsed,
+      projects: parsed.projects || defaultState.projects,
+      tasks: parsed.tasks || [],
+      checklists: parsed.checklists || [],
+      reminders: parsed.reminders || [],
+      risks: parsed.risks || [],
+      dependencies: parsed.dependencies || [],
+      escalations: parsed.escalations || []
+    };
+  } catch (error) {
+    return defaultState;
+  }
+}
+
+function writeState(nextState) {
+  fs.writeFileSync(DATA_FILE, JSON.stringify(nextState, null, 2), "utf8");
+}
+
+function sendJson(res, statusCode, payload) {
+  res.writeHead(statusCode, { "Content-Type": "application/json" });
+  res.end(JSON.stringify(payload));
+}
+
+function readRequestBody(req) {
+  return new Promise((resolve, reject) => {
+    let body = "";
+    req.on("data", (chunk) => {
+      body += chunk.toString();
+    });
+    req.on("end", () => {
+      try {
+        resolve(body ? JSON.parse(body) : {});
+      } catch (error) {
+        reject(error);
+      }
+    });
+    req.on("error", reject);
+  });
+}
+
+function sanitizeFileName(value) {
+  return value.replace(/[^a-zA-Z0-9-_]/g, "-").replace(/-+/g, "-").toLowerCase();
+}
+
+function toMarkdown(meeting) {
+  const lines = [
+    `# Meeting Minutes - ${meeting.title}`,
+    "",
+    `- Project: ${meeting.projectName}`,
+    `- Date: ${meeting.date}`,
+    `- Participants: ${meeting.participants}`,
+    "",
+    "## Agenda",
+    meeting.agenda || "_No agenda provided._",
+    "",
+    "## Discussion Notes",
+    meeting.notes || "_No notes provided._",
+    "",
+    "## Action Items",
+    meeting.actionItems || "_No action items provided._",
+    ""
+  ];
+
+  return lines.join("\n");
+}
+
+function serveStaticFile(reqPath, res) {
+  const cleanedPath = reqPath === "/" ? "/index.html" : reqPath;
+  const absolutePath = path.join(PUBLIC_DIR, cleanedPath);
+  const safePath = path.normalize(absolutePath);
+
+  if (!safePath.startsWith(PUBLIC_DIR)) {
+    sendJson(res, 403, { message: "Forbidden path." });
+    return;
+  }
+
+  fs.readFile(safePath, (error, fileBuffer) => {
+    if (error) {
+      res.writeHead(404, { "Content-Type": "text/plain" });
+      res.end("File not found.");
+      return;
+    }
+
+    const extension = path.extname(safePath).toLowerCase();
+    const contentTypes = {
+      ".html": "text/html",
+      ".css": "text/css",
+      ".js": "application/javascript",
+      ".json": "application/json"
+    };
+
+    res.writeHead(200, { "Content-Type": contentTypes[extension] || "text/plain" });
+    res.end(fileBuffer);
+  });
+}
+
+const server = http.createServer(async (req, res) => {
+  const url = new URL(req.url, `http://${req.headers.host}`);
+
+  if (req.method === "GET" && url.pathname === "/api/state") {
+    sendJson(res, 200, readState());
+    return;
+  }
+
+  if (req.method === "POST" && url.pathname === "/api/state") {
+    try {
+      const payload = await readRequestBody(req);
+      writeState(payload);
+      sendJson(res, 200, { message: "State saved." });
+    } catch (error) {
+      sendJson(res, 400, { message: "Invalid JSON payload." });
+    }
+    return;
+  }
+
+  if (req.method === "POST" && url.pathname === "/api/meetings") {
+    try {
+      const body = await readRequestBody(req);
+      const nowStamp = new Date().toISOString().replace(/[:.]/g, "-");
+      const safeProject = sanitizeFileName(body.projectName || "project");
+      const safeTitle = sanitizeFileName(body.title || "meeting");
+      const fileName = `${nowStamp}_${safeProject}_${safeTitle}.md`;
+      const filePath = path.join(MEETING_DIR, fileName);
+      const markdown = toMarkdown(body);
+      fs.writeFileSync(filePath, markdown, "utf8");
+
+      sendJson(res, 201, {
+        message: "Meeting minutes saved to repo.",
+        filePath: `meetings/${fileName}`
+      });
+    } catch (error) {
+      sendJson(res, 400, { message: "Unable to save meeting minutes." });
+    }
+    return;
+  }
+
+  if (req.method === "GET") {
+    serveStaticFile(url.pathname, res);
+    return;
+  }
+
+  sendJson(res, 405, { message: "Method not allowed." });
+});
+
+server.listen(PORT, () => {
+  console.log(`PM dashboard running on http://localhost:${PORT}`);
+});

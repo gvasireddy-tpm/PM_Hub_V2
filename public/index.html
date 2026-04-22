@@ -1,0 +1,327 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>PM Hub</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar">
+        <div class="brand">
+          <h1>PM Hub</h1>
+          <p id="todayLabel">Today</p>
+        </div>
+        <nav class="menu">
+          <button class="menu-item active" data-target="view-dashboard">Dashboard</button>
+          <button class="menu-item" data-target="view-projects">Projects</button>
+          <button class="menu-item" data-target="view-tasks">Tasks</button>
+          <button class="menu-item" data-target="view-risk">Risk & Matrix</button>
+          <button class="menu-item" data-target="view-meetings">Meetings & MOM</button>
+        </nav>
+      </aside>
+
+      <main class="content">
+        <section class="topbar panel">
+          <div class="grow">
+            <h2 id="viewTitle">Dashboard</h2>
+            <p class="muted">Your day at a glance</p>
+          </div>
+          <div class="top-actions">
+            <div class="project-select-wrap">
+              <label for="selectedProject">Selected Project</label>
+              <select id="selectedProject"></select>
+            </div>
+            <button id="exportJsonBtn">Export JSON</button>
+            <button id="exportCsvBtn">Export CSV</button>
+            <button id="saveStateBtn" class="primary">Save All Data</button>
+            <button id="refreshBtn">Refresh</button>
+          </div>
+        </section>
+
+        <section id="view-dashboard" class="view-section">
+          <section class="panel hero-banner">
+            <div>
+              <h3>Portfolio Command Center</h3>
+              <p class="muted">
+                Use the dashboard for instant project visibility, priorities, and recurring follow-up rhythm.
+              </p>
+            </div>
+            <div class="hero-orb"></div>
+          </section>
+
+          <div class="kpi-grid">
+            <article class="kpi-card blue">
+              <span id="kpiOpen">0</span>
+              <p>Open tasks</p>
+            </article>
+            <article class="kpi-card yellow">
+              <span id="kpiDueToday">0</span>
+              <p>Due today</p>
+            </article>
+            <article class="kpi-card red">
+              <span id="kpiOverdue">0</span>
+              <p>Overdue</p>
+            </article>
+            <article class="kpi-card green">
+              <span id="kpiCompleted">0</span>
+              <p>Completed</p>
+            </article>
+          </div>
+
+          <div class="triple">
+            <section class="panel">
+              <h3>Needs Attention</h3>
+              <div id="attentionList"></div>
+            </section>
+            <section class="panel">
+              <h3>Reminders Due</h3>
+              <div id="reminderList"></div>
+            </section>
+            <section class="panel">
+              <h3>Upcoming</h3>
+              <div id="upcomingList"></div>
+            </section>
+          </div>
+
+        </section>
+
+        <section id="view-projects" class="view-section hidden">
+          <section class="panel">
+            <h3>Project Parameterization</h3>
+            <form id="projectForm" class="grid">
+              <input id="projectName" placeholder="Project Name" required />
+              <input id="projectOwner" placeholder="Owner / Lead" />
+              <input id="projectStart" type="date" />
+              <input id="projectEnd" type="date" />
+              <select id="projectStatus">
+                <option>Active</option>
+                <option>Planned</option>
+                <option>On Hold</option>
+                <option>Closed</option>
+              </select>
+              <input id="projectNotes" placeholder="Duration or scope notes" />
+              <button class="primary" type="submit">Add / Update Project</button>
+            </form>
+            <div class="grid">
+              <input id="projectSearch" placeholder="Search projects..." />
+              <select id="projectStatusFilter">
+                <option value="all">All statuses</option>
+                <option value="Active">Active</option>
+                <option value="Planned">Planned</option>
+                <option value="On Hold">On Hold</option>
+                <option value="Closed">Closed</option>
+              </select>
+            </div>
+            <div id="projectList"></div>
+          </section>
+        </section>
+
+        <section id="view-tasks" class="view-section hidden">
+          <section class="panel">
+            <h3>Quick Filters</h3>
+            <div class="grid">
+              <input id="taskSearch" placeholder="Search tasks..." />
+              <select id="taskStatusFilter">
+                <option value="all">Task: All statuses</option>
+                <option value="open">Open</option>
+                <option value="in_progress">In Progress</option>
+                <option value="blocked">Blocked</option>
+                <option value="closed">Closed</option>
+                <option value="reopened">Reopened</option>
+              </select>
+              <input id="checklistSearch" placeholder="Search checklist..." />
+              <select id="checklistStatusFilter">
+                <option value="all">Checklist: All statuses</option>
+                <option value="open">Open</option>
+                <option value="closed">Closed</option>
+                <option value="reopened">Reopened</option>
+              </select>
+              <input id="reminderSearch" placeholder="Search reminders..." />
+              <select id="reminderStatusFilter">
+                <option value="all">Reminder: All statuses</option>
+                <option value="open">Open</option>
+                <option value="closed">Closed</option>
+                <option value="reopened">Reopened</option>
+              </select>
+              <input id="ownerFilter" placeholder="Filter by Assigned To / Owner..." />
+            </div>
+          </section>
+
+          <div class="triple">
+            <section class="panel">
+              <h3>Task List</h3>
+              <form id="taskForm" class="stack">
+                <label for="taskProject">Project</label>
+                <select id="taskProject"></select>
+                <input id="taskTitle" placeholder="Task / Follow-up title" required />
+                <input id="taskAssignee" placeholder="Assigned to" />
+                <input id="taskDueDate" type="date" />
+                <select id="taskStatus">
+                  <option value="open">Open</option>
+                  <option value="in_progress">In Progress</option>
+                  <option value="blocked">Blocked</option>
+                  <option value="closed">Closed</option>
+                  <option value="reopened">Reopened</option>
+                </select>
+                <div class="inline-actions">
+                  <button id="taskSubmitBtn" class="primary" type="submit">Add Task</button>
+                  <button id="taskCancelEditBtn" type="button">Cancel Edit</button>
+                </div>
+              </form>
+              <div id="taskList"></div>
+            </section>
+
+            <section class="panel">
+              <h3>Checklist</h3>
+              <form id="checklistForm" class="stack">
+                <label for="checklistProject">Project</label>
+                <select id="checklistProject"></select>
+                <input id="checklistTitle" placeholder="Checklist item" required />
+                <input id="checklistOwner" placeholder="Owner" />
+                <input id="checklistDueDate" type="date" />
+                <select id="checklistStatus">
+                  <option value="open">Open</option>
+                  <option value="closed">Closed</option>
+                  <option value="reopened">Reopened</option>
+                </select>
+                <div class="inline-actions">
+                  <button id="checklistSubmitBtn" class="primary" type="submit">Add Checklist Item</button>
+                  <button id="checklistCancelEditBtn" type="button">Cancel Edit</button>
+                </div>
+              </form>
+              <div id="checklistList"></div>
+            </section>
+
+            <section class="panel">
+              <h3>Reminders</h3>
+              <form id="reminderForm" class="stack">
+                <label for="reminderProject">Project</label>
+                <select id="reminderProject"></select>
+                <input id="reminderTitle" placeholder="Reminder title" required />
+                <input id="reminderOwner" placeholder="Owner" />
+                <input id="reminderDueDate" type="date" />
+                <select id="reminderFrequency">
+                  <option value="none">One-time</option>
+                  <option value="daily">Daily</option>
+                  <option value="weekly">Weekly</option>
+                  <option value="biweekly">Bi-weekly</option>
+                  <option value="monthly">Monthly</option>
+                  <option value="quarterly">Quarterly</option>
+                </select>
+                <select id="reminderStatus">
+                  <option value="open">Open</option>
+                  <option value="closed">Closed</option>
+                  <option value="reopened">Reopened</option>
+                </select>
+                <div class="inline-actions">
+                  <button id="reminderSubmitBtn" class="primary" type="submit">Add Reminder</button>
+                  <button id="reminderCancelEditBtn" type="button">Cancel Edit</button>
+                </div>
+              </form>
+              <div id="reminderEntityList"></div>
+            </section>
+          </div>
+          <section class="panel">
+            <div class="kanban-header">
+              <div>
+                <h3>Task Kanban Board</h3>
+                <p class="muted">Drag and drop tasks between columns to update status.</p>
+              </div>
+              <div class="project-select-wrap">
+                <label for="kanbanProjectFilter">Kanban Project Filter</label>
+                <select id="kanbanProjectFilter"></select>
+              </div>
+            </div>
+            <div class="kanban-board">
+              <div class="kanban-column" data-status="open">
+                <div class="kanban-title">Backlog</div>
+                <div id="kanban-open" class="kanban-dropzone"></div>
+              </div>
+              <div class="kanban-column" data-status="in_progress">
+                <div class="kanban-title">In Progress</div>
+                <div id="kanban-in-progress" class="kanban-dropzone"></div>
+              </div>
+              <div class="kanban-column" data-status="blocked">
+                <div class="kanban-title">Blocked</div>
+                <div id="kanban-blocked" class="kanban-dropzone"></div>
+              </div>
+              <div class="kanban-column" data-status="closed">
+                <div class="kanban-title">Done</div>
+                <div id="kanban-closed" class="kanban-dropzone"></div>
+              </div>
+            </div>
+          </section>
+        </section>
+
+        <section id="view-risk" class="view-section hidden">
+          <section class="panel">
+            <h3>Risk, Dependency, Escalation Matrix</h3>
+            <form id="matrixForm" class="grid">
+              <select id="matrixType">
+                <option value="risks">Risk</option>
+                <option value="dependencies">Dependency</option>
+                <option value="escalations">Escalation</option>
+              </select>
+              <input id="matrixTitle" placeholder="Title" required />
+              <select id="matrixSeverity">
+                <option>Low</option>
+                <option>Medium</option>
+                <option>High</option>
+                <option>Critical</option>
+              </select>
+              <input id="matrixOwner" placeholder="Owner" />
+              <input id="matrixTargetDate" type="date" />
+              <input id="matrixMitigation" placeholder="Mitigation / next action" />
+              <button class="primary" type="submit">Add Entry</button>
+            </form>
+            <div class="grid">
+              <input id="riskSearch" placeholder="Search risk/dependency/escalation..." />
+              <select id="riskSeverityFilter">
+                <option value="all">All severities</option>
+                <option value="Low">Low</option>
+                <option value="Medium">Medium</option>
+                <option value="High">High</option>
+                <option value="Critical">Critical</option>
+              </select>
+            </div>
+            <div class="triple">
+              <div class="panel soft">
+                <h4>Risks</h4>
+                <div id="riskList"></div>
+              </div>
+              <div class="panel soft">
+                <h4>Dependencies</h4>
+                <div id="dependencyList"></div>
+              </div>
+              <div class="panel soft">
+                <h4>Escalations</h4>
+                <div id="escalationList"></div>
+              </div>
+            </div>
+          </section>
+        </section>
+
+        <section id="view-meetings" class="view-section hidden">
+          <section class="panel">
+            <h3>Meeting Minutes</h3>
+            <form id="meetingForm" class="stack">
+              <label for="meetingProject">Project</label>
+              <select id="meetingProject"></select>
+              <input id="meetingTitle" placeholder="Meeting title" required />
+              <input id="meetingDate" type="date" required />
+              <input id="meetingParticipants" placeholder="Participants (comma separated)" />
+              <textarea id="meetingAgenda" placeholder="Agenda"></textarea>
+              <textarea id="meetingNotes" placeholder="Discussion notes"></textarea>
+              <textarea id="meetingActions" placeholder="Action items"></textarea>
+              <button class="primary" type="submit">Save Minutes to Repo</button>
+            </form>
+            <p id="meetingSaveResult" class="muted"></p>
+          </section>
+        </section>
+      </main>
+    </div>
+    <script src="/app.js"></script>
+  </body>
+</html>
