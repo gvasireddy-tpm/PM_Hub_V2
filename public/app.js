@@ -68,6 +68,8 @@ const kpiOpenEl = document.getElementById("kpiOpen");
 const kpiDueTodayEl = document.getElementById("kpiDueToday");
 const kpiOverdueEl = document.getElementById("kpiOverdue");
 const kpiCompletedEl = document.getElementById("kpiCompleted");
+const importJsonBtn = document.getElementById("importJsonBtn");
+const importJsonFile = document.getElementById("importJsonFile");
 const exportJsonBtn = document.getElementById("exportJsonBtn");
 const exportCsvBtn = document.getElementById("exportCsvBtn");
 
@@ -1262,6 +1264,66 @@ function exportAsJson() {
   triggerDownload(fileName, JSON.stringify(state, null, 2), "application/json");
 }
 
+function normalizeImportedState(raw) {
+  const imported = raw?.state && typeof raw.state === "object" ? raw.state : raw;
+  if (!imported || typeof imported !== "object") return null;
+  if (!Array.isArray(imported.projects) && !Array.isArray(imported.tasks)) {
+    return null;
+  }
+  return {
+    projects: Array.isArray(imported.projects) ? imported.projects : [],
+    tasks: Array.isArray(imported.tasks) ? imported.tasks : [],
+    checklists: Array.isArray(imported.checklists) ? imported.checklists : [],
+    reminders: Array.isArray(imported.reminders) ? imported.reminders : [],
+    risks: Array.isArray(imported.risks) ? imported.risks : [],
+    dependencies: Array.isArray(imported.dependencies) ? imported.dependencies : [],
+    escalations: Array.isArray(imported.escalations) ? imported.escalations : [],
+    meetings: Array.isArray(imported.meetings) ? imported.meetings : []
+  };
+}
+
+async function importAsJson(file) {
+  const text = await file.text();
+  let parsed;
+  try {
+    parsed = JSON.parse(text);
+  } catch (error) {
+    alert("Invalid JSON file. Use a backup created with Export JSON.");
+    return;
+  }
+
+  const normalized = normalizeImportedState(parsed);
+  if (!normalized) {
+    alert("This file does not look like a PM Hub backup. Export JSON from the app and try again.");
+    return;
+  }
+
+  const summary = [
+    `${normalized.projects.length} project(s)`,
+    `${normalized.tasks.length} task(s)`,
+    `${normalized.checklists.length} checklist item(s)`,
+    `${normalized.reminders.length} reminder(s)`,
+    `${normalized.meetings.length} meeting(s)`,
+    `${normalized.risks.length + normalized.dependencies.length + normalized.escalations.length} matrix entry(ies)`
+  ].join("\n• ");
+
+  if (
+    !confirm(
+      `Import this backup? It will replace all data currently on this server.\n\n• ${summary}\n\nContinue?`
+    )
+  ) {
+    return;
+  }
+
+  Object.assign(state, normalized);
+  ensureProjectColors();
+  await saveState();
+  renderAll();
+  setAutosaveStatus("Import complete", "saved");
+  window.setTimeout(() => setAutosaveStatus("Auto-save on", ""), 2500);
+  alert("Data imported successfully.");
+}
+
 function csvEscape(value) {
   const text = String(value ?? "");
   return `"${text.replace(/"/g, '""')}"`;
@@ -1524,6 +1586,13 @@ menuItems.forEach((item) => {
 });
 
 refreshBtn.addEventListener("click", loadState);
+importJsonBtn.addEventListener("click", () => importJsonFile.click());
+importJsonFile.addEventListener("change", async () => {
+  const file = importJsonFile.files?.[0];
+  importJsonFile.value = "";
+  if (!file) return;
+  await importAsJson(file);
+});
 exportJsonBtn.addEventListener("click", exportAsJson);
 exportCsvBtn.addEventListener("click", exportAsCsv);
 

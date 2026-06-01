@@ -28,6 +28,13 @@ Render sets `PORT` automatically; the app listens on `0.0.0.0`.
 
 **Optional:** Import `render.yaml` via **New** → **Blueprint** for the same defaults.
 
+### Import a backup after deploy
+
+1. Open your live app (e.g. `https://your-service.onrender.com`).
+2. Click **Import JSON** in the top bar (next to Export).
+3. Choose the `.json` file you exported earlier with **Export JSON** (CSV cannot be used for full restore).
+4. Confirm the prompt — data is saved to the server automatically.
+
 ### Data on Render (important)
 
 - **Free tier:** `data/state.json` and `meetings/*.md` live on ephemeral disk — data can be **lost** when the service redeploys or restarts.
