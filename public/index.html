@@ -54,6 +54,17 @@
           <div class="kpi-card red"><span id="kpiOverdue">0</span><p>Overdue</p></div>
           <div class="kpi-card green"><span id="kpiCompleted">0</span><p>Completed</p></div>
         </div>
+        <div class="panel ai-panel">
+          <div class="section-header">
+            <div>
+              <h3>Daily standup digest</h3>
+              <p class="muted small">AI summary from your tasks, reminders, and risks — ready for standup or EOD.</p>
+            </div>
+            <button type="button" class="primary" id="generateStandupBtn">✦ Generate standup</button>
+          </div>
+          <p id="standupAiHint" class="muted small"></p>
+          <div id="standupResult" class="ai-result hidden"></div>
+        </div>
         <div class="triple">
           <div class="panel soft">
             <h3>Needs Attention</h3>
@@ -450,6 +461,19 @@
               <div style="grid-column: 1 / -1">
                 <label for="meetingParticipants">Participants</label>
                 <input type="text" id="meetingParticipants" placeholder="Comma-separated names">
+              </div>
+              <div style="grid-column: 1 / -1">
+                <label for="meetingFacilitator">Facilitator</label>
+                <input type="text" id="meetingFacilitator" placeholder="Meeting owner / facilitator">
+              </div>
+              <div style="grid-column: 1 / -1" class="ai-panel inner">
+                <label for="meetingRawNotes">Raw notes (for AI)</label>
+                <textarea id="meetingRawNotes" rows="5" placeholder="Paste rough notes — decisions, discussions, action items with owners. AI will structure these into agenda, discussion, and actions below."></textarea>
+                <div class="inline-actions" style="margin-top: 10px">
+                  <button type="button" class="primary" id="generateMomBtn">✦ Generate MOM with AI</button>
+                  <span id="momAiHint" class="muted small"></span>
+                </div>
+                <div id="momAiResult" class="ai-result hidden"></div>
               </div>
               <div style="grid-column: 1 / -1">
                 <label for="meetingAgenda">Agenda</label>

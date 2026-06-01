@@ -28,6 +28,22 @@ Render sets `PORT` automatically; the app listens on `0.0.0.0`.
 
 **Optional:** Import `render.yaml` via **New** → **Blueprint** for the same defaults.
 
+### AI features (MOM + standup digest)
+
+Set your Anthropic API key on Render:
+
+1. Render → your service → **Environment**
+2. Add variable: `ANTHROPIC_API_KEY` = your key from [console.anthropic.com](https://console.anthropic.com/)
+3. Optional: `AI_MODEL` (default `claude-sonnet-4-20250514`)
+4. **Save** and wait for redeploy
+
+**In the app:**
+
+- **Dashboard** → **✦ Generate standup** — AI digest from tasks, reminders, and risks
+- **Meetings & MOM** → paste **Raw notes** → **✦ Generate MOM with AI** — fills Agenda, Discussion, Action items; then **Save Minutes**
+
+The API key stays on the server only (never in the browser).
+
 ### Import a backup after deploy
 
 1. Open your live app (e.g. `https://your-service.onrender.com`).

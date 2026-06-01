@@ -72,6 +72,12 @@ const importJsonBtn = document.getElementById("importJsonBtn");
 const importJsonFile = document.getElementById("importJsonFile");
 const exportJsonBtn = document.getElementById("exportJsonBtn");
 const exportCsvBtn = document.getElementById("exportCsvBtn");
+const generateStandupBtn = document.getElementById("generateStandupBtn");
+const standupResultEl = document.getElementById("standupResult");
+const standupAiHintEl = document.getElementById("standupAiHint");
+const generateMomBtn = document.getElementById("generateMomBtn");
+const momAiResultEl = document.getElementById("momAiResult");
+const momAiHintEl = document.getElementById("momAiHint");
 
 const projectSearchEl = document.getElementById("projectSearch");
 const projectStatusFilterEl = document.getElementById("projectStatusFilter");
@@ -115,6 +121,7 @@ let editingMeetingId = "";
 let projectFormDirty = false;
 let matrixFormDirty = false;
 let meetingFormDirty = false;
+let aiConfigured = false;
 
 const VIEW_SUBTITLES = {
   "dashboard-view": "Your day at a glance",
@@ -1025,6 +1032,7 @@ function renderMatrixList(list, element, bucket) {
 function showMeetingForm(mode, meeting) {
   meetingFormPanel.classList.remove("hidden");
   meetingFormDirty = false;
+  momAiResultEl.classList.add("hidden");
   if (mode === "edit" && meeting) {
     editingMeetingId = meeting.id;
     meetingFormTitle.textContent = "Edit Meeting Minutes";
@@ -1033,6 +1041,8 @@ function showMeetingForm(mode, meeting) {
     document.getElementById("meetingTitle").value = meeting.title || "";
     setDateField("meetingDateDisplay", "meetingDatePick", meeting.date || "");
     document.getElementById("meetingParticipants").value = meeting.participants || "";
+    document.getElementById("meetingFacilitator").value = meeting.facilitator || "";
+    document.getElementById("meetingRawNotes").value = meeting.rawNotes || "";
     document.getElementById("meetingAgenda").value = meeting.agenda || "";
     document.getElementById("meetingNotes").value = meeting.notes || "";
     document.getElementById("meetingActions").value = meeting.actionItems || "";
@@ -1088,6 +1098,8 @@ async function saveMeetingFromForm() {
     title,
     date,
     participants: document.getElementById("meetingParticipants").value.trim(),
+    facilitator: document.getElementById("meetingFacilitator").value.trim(),
+    rawNotes: document.getElementById("meetingRawNotes").value.trim(),
     agenda: document.getElementById("meetingAgenda").value.trim(),
     notes: document.getElementById("meetingNotes").value.trim(),
     actionItems: document.getElementById("meetingActions").value.trim(),
@@ -1245,6 +1257,96 @@ async function autoSaveIfChanged() {
     setAutosaveStatus("Save failed", "error");
   } finally {
     autosaveInFlight = false;
+  }
+}
+
+async function refreshAiStatus() {
+  try {
+    const response = await fetch("/api/ai/status");
+    const status = await response.json();
+    aiConfigured = Boolean(status.configured);
+    const hint =
+      aiConfigured
+        ? `AI ready (${status.provider}, ${status.model}).`
+        : "AI off — set ANTHROPIC_API_KEY on the server (Render → Environment).";
+    if (standupAiHintEl) standupAiHintEl.textContent = hint;
+    if (momAiHintEl) momAiHintEl.textContent = hint;
+  } catch (error) {
+    aiConfigured = false;
+    const hint = "Could not reach AI status endpoint.";
+    if (standupAiHintEl) standupAiHintEl.textContent = hint;
+    if (momAiHintEl) momAiHintEl.textContent = hint;
+  }
+  if (generateStandupBtn) generateStandupBtn.disabled = !aiConfigured;
+  if (generateMomBtn) generateMomBtn.disabled = !aiConfigured;
+}
+
+async function generateStandupDigest() {
+  if (!aiConfigured) {
+    alert("AI is not configured on the server. Add ANTHROPIC_API_KEY in Render Environment.");
+    return;
+  }
+  generateStandupBtn.disabled = true;
+  generateStandupBtn.textContent = "Generating…";
+  standupResultEl.classList.add("hidden");
+  try {
+    const response = await fetch("/api/ai/standup", { method: "POST" });
+    const result = await response.json();
+    if (!response.ok) throw new Error(result.message || "Standup generation failed.");
+    standupResultEl.innerHTML = `<div class="ai-result-label">Standup digest</div>${escapeHtml(result.digest)}`;
+    standupResultEl.classList.remove("hidden");
+  } catch (error) {
+    alert(error.message || "Standup generation failed.");
+  } finally {
+    generateStandupBtn.disabled = !aiConfigured;
+    generateStandupBtn.textContent = "✦ Generate standup";
+  }
+}
+
+async function generateMomWithAi() {
+  if (!aiConfigured) {
+    alert("AI is not configured on the server. Add ANTHROPIC_API_KEY in Render Environment.");
+    return;
+  }
+  const rawNotes = document.getElementById("meetingRawNotes").value.trim();
+  if (!rawNotes) {
+    alert("Paste raw meeting notes first.");
+    return;
+  }
+  const projectId = meetingProjectEl.value;
+  generateMomBtn.disabled = true;
+  generateMomBtn.textContent = "Generating…";
+  momAiResultEl.classList.add("hidden");
+  try {
+    const response = await fetch("/api/ai/mom", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        title: document.getElementById("meetingTitle").value.trim(),
+        projectName: projectNameById(projectId),
+        date: readDateField("meetingDateDisplay", "meetingDatePick")
+          ? formatDisplayDate(readDateField("meetingDateDisplay", "meetingDatePick"))
+          : "",
+        participants: document.getElementById("meetingParticipants").value.trim(),
+        facilitator: document.getElementById("meetingFacilitator").value.trim(),
+        rawNotes
+      })
+    });
+    const result = await response.json();
+    if (!response.ok) throw new Error(result.message || "MOM generation failed.");
+    document.getElementById("meetingAgenda").value = result.agenda || "";
+    document.getElementById("meetingNotes").value = result.discussionNotes || "";
+    document.getElementById("meetingActions").value = result.actionItems || "";
+    meetingFormDirty = true;
+    momAiResultEl.innerHTML =
+      '<div class="ai-result-label">Generated — review fields below, then Save Minutes</div>' +
+      `Agenda, discussion, and action items were filled in.`;
+    momAiResultEl.classList.remove("hidden");
+  } catch (error) {
+    alert(error.message || "MOM generation failed.");
+  } finally {
+    generateMomBtn.disabled = !aiConfigured;
+    generateMomBtn.textContent = "✦ Generate MOM with AI";
   }
 }
 
@@ -1595,6 +1697,8 @@ importJsonFile.addEventListener("change", async () => {
 });
 exportJsonBtn.addEventListener("click", exportAsJson);
 exportCsvBtn.addEventListener("click", exportAsCsv);
+generateStandupBtn.addEventListener("click", generateStandupDigest);
+generateMomBtn.addEventListener("click", generateMomWithAi);
 
 [projectSearchEl, projectStatusFilterEl].forEach((el) => {
   el.addEventListener("input", renderProjects);
@@ -1637,4 +1741,4 @@ todayLabelEl.textContent = new Date().toLocaleDateString(undefined, {
   day: "numeric"
 });
 
-loadState();
+loadState().then(() => refreshAiStatus());

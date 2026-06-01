@@ -2,6 +2,7 @@ const http = require("http");
 const fs = require("fs");
 const path = require("path");
 const { URL } = require("url");
+const { isAiConfigured, generateMom, generateStandup } = require("./lib/ai");
 
 const PORT = Number(process.env.PORT) || 3000;
 const HOST = process.env.HOST || "0.0.0.0";
@@ -167,6 +168,43 @@ const server = http.createServer(async (req, res) => {
       sendJson(res, 200, { message: "State saved." });
     } catch (error) {
       sendJson(res, 400, { message: "Invalid JSON payload." });
+    }
+    return;
+  }
+
+  if (req.method === "GET" && url.pathname === "/api/ai/status") {
+    sendJson(res, 200, {
+      configured: isAiConfigured(),
+      provider: "anthropic",
+      model: process.env.AI_MODEL || "claude-sonnet-4-20250514"
+    });
+    return;
+  }
+
+  if (req.method === "POST" && url.pathname === "/api/ai/mom") {
+    try {
+      const body = await readRequestBody(req);
+      if (!body.rawNotes?.trim()) {
+        sendJson(res, 400, { message: "Raw meeting notes are required." });
+        return;
+      }
+      const result = await generateMom(body);
+      sendJson(res, 200, result);
+    } catch (error) {
+      const status = error.code === "AI_NOT_CONFIGURED" ? 503 : 500;
+      sendJson(res, status, { message: error.message || "MOM generation failed." });
+    }
+    return;
+  }
+
+  if (req.method === "POST" && url.pathname === "/api/ai/standup") {
+    try {
+      const snapshot = readState();
+      const result = await generateStandup(snapshot);
+      sendJson(res, 200, result);
+    } catch (error) {
+      const status = error.code === "AI_NOT_CONFIGURED" ? 503 : 500;
+      sendJson(res, status, { message: error.message || "Standup generation failed." });
     }
     return;
   }
