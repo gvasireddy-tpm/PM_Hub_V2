@@ -1,0 +1,22 @@
+# Render Blueprint — optional one-click deploy from the Render dashboard.
+# Docs: https://render.com/docs/blueprint-spec
+
+services:
+  - type: web
+    name: pm-hub-v2
+    runtime: node
+    plan: free
+    buildCommand: npm install
+    startCommand: npm start
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_VERSION
+        value: "20"
+      # Uncomment after adding a persistent disk (paid plans) and set mount path to match:
+      # - key: PERSIST_DIR
+      #   value: /var/pm-hub-data
+    # Optional persistent disk so data/state.json and meetings survive redeploys:
+    # disk:
+    #   name: pm-hub-data
+    #   mountPath: /var/pm-hub-data
+    #   sizeGB: 1

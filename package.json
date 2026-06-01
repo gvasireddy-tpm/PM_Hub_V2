@@ -1,0 +1,19 @@
+{
+  "name": "pm-ops-dashboard",
+  "version": "1.0.0",
+  "description": "Project management operations dashboard for checklists, tasks, reminders, risks, and meeting minutes.",
+  "main": "server.js",
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "start": "node server.js"
+  },
+  "keywords": [
+    "project-management",
+    "dashboard",
+    "minutes-of-meeting"
+  ],
+  "author": "",
+  "license": "MIT"
+}

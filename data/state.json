@@ -1,0 +1,166 @@
+{
+  "projects": [
+    {
+      "id": "project-1",
+      "name": "Dynatrace",
+      "owner": "Anil",
+      "startDate": "2026-06-01",
+      "endDate": "2026-12-31",
+      "status": "Active",
+      "notes": "",
+      "colorKey": "blue"
+    },
+    {
+      "id": "project-1780318254976-5a7sv",
+      "name": "Osprey",
+      "owner": "On-site team",
+      "startDate": "2026-06-02",
+      "endDate": "",
+      "status": "On Hold",
+      "notes": "",
+      "colorKey": "green"
+    },
+    {
+      "id": "project-1780318270343-tnzz5",
+      "name": "AI Automation",
+      "owner": "Dhruv",
+      "startDate": "2026-05-14",
+      "endDate": "",
+      "status": "Active",
+      "notes": "",
+      "colorKey": "orange"
+    }
+  ],
+  "tasks": [
+    {
+      "id": "task-1780316025757-a73y1",
+      "projectId": "project-1",
+      "title": "cdcsd",
+      "assignee": "vdsvds",
+      "dueDate": "2026-06-17",
+      "status": "in_progress"
+    },
+    {
+      "id": "task-1780316076158-ybbw5",
+      "projectId": "project-1",
+      "title": "xvfdgf",
+      "assignee": "dvdfv",
+      "dueDate": "2026-06-03",
+      "status": "blocked"
+    },
+    {
+      "id": "task-1780318281538-9s0yh",
+      "projectId": "project-1780318254976-5a7sv",
+      "title": "czdfdsf",
+      "assignee": "fdsfds",
+      "dueDate": "2026-06-01",
+      "status": "open"
+    },
+    {
+      "id": "task-1780318288853-cezbp",
+      "projectId": "project-1780318270343-tnzz5",
+      "title": "fsdfsd",
+      "assignee": "dsfsdf",
+      "dueDate": "2026-06-02",
+      "status": "open"
+    },
+    {
+      "id": "task-1780318311193-d7ohb",
+      "projectId": "project-1780318270343-tnzz5",
+      "title": "vxcvcx",
+      "assignee": "xcvcxv",
+      "dueDate": "2026-06-02",
+      "status": "open"
+    },
+    {
+      "id": "task-1780318320636-lnlf1",
+      "projectId": "project-1",
+      "title": "vxcvcvc",
+      "assignee": "vcxvdvds",
+      "dueDate": "2026-06-12",
+      "status": "open"
+    }
+  ],
+  "checklists": [
+    {
+      "id": "checklist-1780316033920-hv1ko",
+      "projectId": "project-1",
+      "title": "fdsfds",
+      "owner": "fdsfd",
+      "dueDate": "2026-06-10",
+      "status": "open"
+    }
+  ],
+  "reminders": [
+    {
+      "id": "reminder-1780316043587-maxks",
+      "projectId": "project-1",
+      "title": "fdsfs",
+      "owner": "fdsfsd",
+      "dueDate": "2026-06-01",
+      "frequency": "none",
+      "status": "open",
+      "lastCompletedOn": ""
+    },
+    {
+      "id": "reminder-1780316052540-4ur7u",
+      "projectId": "project-1",
+      "title": "gfrgr",
+      "owner": "grgrete",
+      "dueDate": "2026-06-02",
+      "frequency": "none",
+      "status": "open",
+      "lastCompletedOn": ""
+    },
+    {
+      "id": "reminder-1780316059950-uhmpz",
+      "projectId": "project-1",
+      "title": "sdfdgf",
+      "owner": "gfdgfd",
+      "dueDate": "2026-06-11",
+      "frequency": "none",
+      "status": "open",
+      "lastCompletedOn": ""
+    }
+  ],
+  "risks": [
+    {
+      "id": "matrix-1780316095080-k1qu6",
+      "projectId": "project-1",
+      "type": "risks",
+      "title": "fbfdgf",
+      "severity": "Low",
+      "owner": "fdgfd",
+      "targetDate": "2026-06-18",
+      "mitigation": ""
+    }
+  ],
+  "dependencies": [],
+  "escalations": [],
+  "meetings": [
+    {
+      "id": "meeting-1780318222672-aq1gt",
+      "projectId": "project-1",
+      "title": "sfsdgfd",
+      "date": "2026-06-01",
+      "participants": "gdgfd",
+      "agenda": "hgfh",
+      "notes": "gdfg",
+      "actionItems": "gdgdf",
+      "filePath": "meetings/2026-06-01T12-50-29-906Z_dynatrace_sfsdgfd.md",
+      "updatedAt": "2026-06-01T12:50:29.900Z"
+    },
+    {
+      "id": "meeting-1780318214996-i5iox",
+      "projectId": "project-1",
+      "title": "fdfd",
+      "date": "2026-06-01",
+      "participants": "fdsfd",
+      "agenda": "fdfs",
+      "notes": "fdsfds",
+      "actionItems": "fsdsd",
+      "filePath": "meetings/2026-06-01T12-50-14-998Z_dynatrace_fdfd.md",
+      "updatedAt": "2026-06-01T12:50:14.996Z"
+    }
+  ]
+}
