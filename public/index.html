@@ -155,8 +155,29 @@
           <h3>Quick Filters</h3>
           <div class="grid">
             <div>
-              <label for="ownerFilter">Owner contains</label>
-              <input type="text" id="ownerFilter" placeholder="Filter by owner name">
+              <label for="ownerFilter">Filter by owner</label>
+              <input type="text" id="ownerFilter" placeholder="Owner name">
+            </div>
+            <div>
+              <label for="taskDateFilter">Filter by date</label>
+              <input type="date" id="taskDateFilter">
+            </div>
+            <div>
+              <label for="taskProjectQuickFilter">Filter by project</label>
+              <select id="taskProjectQuickFilter">
+                <option value="all">All projects</option>
+              </select>
+            </div>
+            <div>
+              <label for="taskStatusQuickFilter">Filter by status</label>
+              <select id="taskStatusQuickFilter">
+                <option value="all">All statuses</option>
+                <option value="open">Open</option>
+                <option value="in_progress">In Progress</option>
+                <option value="blocked">Blocked</option>
+                <option value="closed">Closed</option>
+                <option value="reopened">Reopened</option>
+              </select>
             </div>
           </div>
         </div>
@@ -174,8 +195,12 @@
                   <input type="text" id="taskTitle" required>
                 </div>
                 <div>
-                  <label for="taskAssignee">Assignee</label>
-                  <input type="text" id="taskAssignee">
+                  <label for="taskOwner">Owner</label>
+                  <input type="text" id="taskOwner">
+                </div>
+                <div style="grid-column: 1 / -1">
+                  <label for="taskDescription">Short description</label>
+                  <textarea id="taskDescription" rows="3" placeholder="Optional context for this task"></textarea>
                 </div>
                 <div>
                   <label for="taskDueDate">Due date</label>
@@ -296,6 +321,15 @@
                     <option value="reopened">Reopened</option>
                   </select>
                 </div>
+                <div>
+                  <label for="reminderPriority">Priority</label>
+                  <select id="reminderPriority">
+                    <option value="Critical">Critical</option>
+                    <option value="High">High</option>
+                    <option value="Medium" selected>Medium</option>
+                    <option value="Low">Low</option>
+                  </select>
+                </div>
               </div>
               <div class="inline-actions">
                 <button type="submit" class="primary" id="reminderSubmitBtn">Add Reminder</button>
@@ -304,6 +338,16 @@
             </form>
             <div class="inline-actions" style="margin: 12px 0">
               <input type="text" id="reminderSearch" placeholder="Search reminders...">
+              <select id="reminderProjectFilter">
+                <option value="all">All projects</option>
+              </select>
+              <select id="reminderPriorityFilter">
+                <option value="all">All priorities</option>
+                <option value="Critical">Critical</option>
+                <option value="High">High</option>
+                <option value="Medium">Medium</option>
+                <option value="Low">Low</option>
+              </select>
               <select id="reminderStatusFilter">
                 <option value="all">All statuses</option>
                 <option value="open">Open</option>
@@ -452,11 +496,8 @@
                 <input type="text" id="meetingTitle" required>
               </div>
               <div>
-                <label for="meetingDateDisplay">Date (DD-MON-YYYY)</label>
-                <div class="date-field">
-                  <input type="text" id="meetingDateDisplay" placeholder="e.g. 01-JUN-2026" autocomplete="off">
-                  <input type="date" id="meetingDatePick" class="date-pick" title="Pick from calendar">
-                </div>
+                <label for="meetingDate">Date</label>
+                <input type="date" id="meetingDate">
               </div>
               <div style="grid-column: 1 / -1">
                 <label for="meetingParticipants">Participants</label>

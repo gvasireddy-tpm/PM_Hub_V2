@@ -87,7 +87,12 @@ const checklistSearchEl = document.getElementById("checklistSearch");
 const checklistStatusFilterEl = document.getElementById("checklistStatusFilter");
 const reminderSearchEl = document.getElementById("reminderSearch");
 const reminderStatusFilterEl = document.getElementById("reminderStatusFilter");
+const reminderProjectFilterEl = document.getElementById("reminderProjectFilter");
+const reminderPriorityFilterEl = document.getElementById("reminderPriorityFilter");
 const ownerFilterEl = document.getElementById("ownerFilter");
+const taskDateFilterEl = document.getElementById("taskDateFilter");
+const taskProjectQuickFilterEl = document.getElementById("taskProjectQuickFilter");
+const taskStatusQuickFilterEl = document.getElementById("taskStatusQuickFilter");
 const riskSearchEl = document.getElementById("riskSearch");
 const riskSeverityFilterEl = document.getElementById("riskSeverityFilter");
 const taskSubmitBtn = document.getElementById("taskSubmitBtn");
@@ -299,6 +304,7 @@ function projectBadgeHtml(projectId) {
 function reminderUrgencyClass(item) {
   if (item.status === "closed") return "";
   const delta = daysUntil(item.dueDate);
+  if (delta !== null && delta < 0) return "reminder-due-today";
   if (delta === 0) return "reminder-due-today";
   if (delta === 1) return "reminder-due-tomorrow";
   return "";
@@ -484,6 +490,8 @@ function renderProjectOptions() {
   const taskProject = taskProjectEl.value;
   const checklistProject = checklistProjectEl.value;
   const reminderProject = reminderProjectEl.value;
+  const reminderProjectFilter = reminderProjectFilterEl.value;
+  const taskProjectQuickFilter = taskProjectQuickFilterEl.value;
   const meetingProject = meetingProjectEl.value;
   const matrixProject = matrixProjectEl.value;
   const kanbanProject = kanbanProjectFilterEl.value;
@@ -494,6 +502,42 @@ function renderProjectOptions() {
   setSelectOptions(meetingProjectEl, meetingProject);
   setSelectOptions(matrixProjectEl, matrixProject);
   setKanbanFilterOptions(kanbanProject || "all");
+
+  if (reminderProjectFilterEl) {
+    reminderProjectFilterEl.innerHTML = "";
+    const allProjects = document.createElement("option");
+    allProjects.value = "all";
+    allProjects.textContent = "All projects";
+    reminderProjectFilterEl.appendChild(allProjects);
+    state.projects.forEach((project) => {
+      const opt = document.createElement("option");
+      opt.value = project.id;
+      opt.textContent = project.name;
+      reminderProjectFilterEl.appendChild(opt);
+    });
+    reminderProjectFilterEl.value =
+      reminderProjectFilter && state.projects.some((p) => p.id === reminderProjectFilter)
+        ? reminderProjectFilter
+        : "all";
+  }
+
+  if (taskProjectQuickFilterEl) {
+    taskProjectQuickFilterEl.innerHTML = "";
+    const allProjects = document.createElement("option");
+    allProjects.value = "all";
+    allProjects.textContent = "All projects";
+    taskProjectQuickFilterEl.appendChild(allProjects);
+    state.projects.forEach((project) => {
+      const opt = document.createElement("option");
+      opt.value = project.id;
+      opt.textContent = project.name;
+      taskProjectQuickFilterEl.appendChild(opt);
+    });
+    taskProjectQuickFilterEl.value =
+      taskProjectQuickFilter && state.projects.some((p) => p.id === taskProjectQuickFilter)
+        ? taskProjectQuickFilter
+        : "all";
+  }
 }
 
 function renderDashboard() {
@@ -516,7 +560,7 @@ function renderDashboard() {
     attentionListEl,
     overdue.slice(0, 5).map((item) => ({
       title: item.title,
-      meta: `${item.assignee || "Unassigned"} • ${projectNameById(item.projectId)} • overdue by ${Math.abs(daysUntil(item.dueDate))} day(s)`
+      meta: `${item.owner || item.assignee || "Unassigned"} • ${projectNameById(item.projectId)} • overdue by ${Math.abs(daysUntil(item.dueDate))} day(s)`
     })),
     "Nothing urgent."
   );
@@ -631,9 +675,6 @@ function renderTasksList(list) {
     card.innerHTML = `
       ${projectBadgeHtml(item.projectId)}
       <h4>${item.title}</h4>
-      <p class="small">Assignee: ${item.assignee || "-"}</p>
-      <p class="small">Due: ${formatDate(item.dueDate)}</p>
-      <p class="small">Status: ${item.status}</p>
     `;
     applyProjectColor(card, item.projectId);
     const controls = document.createElement("div");
@@ -642,7 +683,8 @@ function renderTasksList(list) {
       button("Edit", () => {
         editingTaskId = item.id;
         document.getElementById("taskTitle").value = item.title || "";
-        document.getElementById("taskAssignee").value = item.assignee || "";
+        document.getElementById("taskOwner").value = item.owner || item.assignee || "";
+        document.getElementById("taskDescription").value = item.description || "";
         document.getElementById("taskDueDate").value = item.dueDate || "";
         document.getElementById("taskStatus").value = item.status || "open";
         taskProjectEl.value = item.projectId;
@@ -755,11 +797,13 @@ function renderReminderListEntity(list) {
     const delta = daysUntil(item.dueDate);
     let urgencyNote = "";
     if (item.status !== "closed" && delta === 0) urgencyNote = " • Due today";
+    else if (item.status !== "closed" && delta !== null && delta < 0) urgencyNote = " • Overdue";
     else if (item.status !== "closed" && delta === 1) urgencyNote = " • Due tomorrow";
     card.innerHTML = `
       ${projectBadgeHtml(item.projectId)}
       <h4>${item.title}</h4>
       <p class="small">Owner: ${item.owner || "-"}</p>
+      <p class="small">Priority: ${item.priority || "Medium"}</p>
       <p class="small">Frequency: ${item.frequency}</p>
       <p class="small">Next Due: ${formatDate(item.dueDate)}${urgencyNote}</p>
       <p class="small">Status: ${item.status}</p>
@@ -775,6 +819,7 @@ function renderReminderListEntity(list) {
         document.getElementById("reminderDueDate").value = item.dueDate || "";
         document.getElementById("reminderFrequency").value = item.frequency || "none";
         document.getElementById("reminderStatus").value = item.status || "open";
+        document.getElementById("reminderPriority").value = item.priority || "Medium";
         reminderProjectEl.value = item.projectId;
         reminderSubmitBtn.textContent = "Update Reminder";
         renderAll();
@@ -840,8 +885,6 @@ function renderKanbanBoard() {
       card.innerHTML = `
         ${projectBadgeHtml(task.projectId)}
         <strong>${task.title}</strong>
-        <p class="small">${task.assignee || "Unassigned"}</p>
-        <p class="small">Due: ${formatDate(task.dueDate)}</p>
       `;
       applyProjectColor(card, task.projectId);
       card.addEventListener("dragstart", () => {
@@ -857,14 +900,22 @@ function renderKanbanBoard() {
 function renderTasksSegment() {
   const taskProjectId = taskProjectEl.value;
   const checklistProjectId = checklistProjectEl.value;
-  const reminderProjectId = reminderProjectEl.value;
   const ownerQuery = normalizeText(ownerFilterEl.value);
+  const dueDateFilter = taskDateFilterEl.value;
+  const taskProjectQuickFilter = taskProjectQuickFilterEl.value || "all";
+  const taskStatusQuickFilter = taskStatusQuickFilterEl.value || "all";
   const filteredTasks = state.tasks.filter((item) => {
     const statusFilter = taskStatusFilterEl.value || "all";
-    const statusOk = statusFilter === "all" || item.status === statusFilter;
-    const searchOk = matchesSearch(item, taskSearchEl.value, ["title", "assignee", "status"]);
-    const ownerOk = !ownerQuery || normalizeText(item.assignee).includes(ownerQuery);
-    return item.projectId === taskProjectId && statusOk && searchOk && ownerOk;
+    const statusOk =
+      (statusFilter === "all" || item.status === statusFilter) &&
+      (taskStatusQuickFilter === "all" || item.status === taskStatusQuickFilter);
+    const searchOk = matchesSearch(item, taskSearchEl.value, ["title", "owner", "assignee", "description", "status"]);
+    const ownerOk = !ownerQuery || normalizeText(item.owner || item.assignee).includes(ownerQuery);
+    const dateOk = !dueDateFilter || item.dueDate === dueDateFilter;
+    const projectOk =
+      item.projectId === taskProjectId &&
+      (taskProjectQuickFilter === "all" || item.projectId === taskProjectQuickFilter);
+    return projectOk && statusOk && searchOk && ownerOk && dateOk;
   });
   const filteredChecklists = state.checklists.filter((item) => {
     const statusFilter = checklistStatusFilterEl.value || "all";
@@ -876,14 +927,19 @@ function renderTasksSegment() {
   const filteredReminders = state.reminders.filter((item) => {
     const statusFilter = reminderStatusFilterEl.value || "all";
     const statusOk = statusFilter === "all" || item.status === statusFilter;
+    const projectFilter = reminderProjectFilterEl.value || "all";
+    const projectOk = projectFilter === "all" || item.projectId === projectFilter;
+    const priorityFilter = reminderPriorityFilterEl.value || "all";
+    const priorityOk = priorityFilter === "all" || (item.priority || "Medium") === priorityFilter;
     const searchOk = matchesSearch(item, reminderSearchEl.value, [
       "title",
       "owner",
       "status",
-      "frequency"
+      "frequency",
+      "priority"
     ]);
     const ownerOk = !ownerQuery || normalizeText(item.owner).includes(ownerQuery);
-    return item.projectId === reminderProjectId && statusOk && searchOk && ownerOk;
+    return statusOk && projectOk && priorityOk && searchOk && ownerOk;
   });
   renderTasksList(filteredTasks);
   renderChecklistList(filteredChecklists);
@@ -1039,7 +1095,7 @@ function showMeetingForm(mode, meeting) {
     meetingSaveBtn.textContent = "Update Minutes";
     meetingProjectEl.value = meeting.projectId;
     document.getElementById("meetingTitle").value = meeting.title || "";
-    setDateField("meetingDateDisplay", "meetingDatePick", meeting.date || "");
+    document.getElementById("meetingDate").value = meeting.date || "";
     document.getElementById("meetingParticipants").value = meeting.participants || "";
     document.getElementById("meetingFacilitator").value = meeting.facilitator || "";
     document.getElementById("meetingRawNotes").value = meeting.rawNotes || "";
@@ -1058,7 +1114,7 @@ function showMeetingForm(mode, meeting) {
           ? prevMeetingProject
           : state.projects[0].id;
     }
-    setDateField("meetingDateDisplay", "meetingDatePick", new Date().toISOString().slice(0, 10));
+    document.getElementById("meetingDate").value = new Date().toISOString().slice(0, 10);
   }
   meetingFormPanel.scrollIntoView({ behavior: "smooth", block: "nearest" });
 }
@@ -1085,8 +1141,7 @@ async function saveMeetingFromForm() {
     return;
   }
 
-  const date = readDateField("meetingDateDisplay", "meetingDatePick");
-  if (document.getElementById("meetingDateDisplay").value && !date) return;
+  const date = document.getElementById("meetingDate").value;
 
   const existing = editingMeetingId
     ? state.meetings.find((item) => item.id === editingMeetingId)
@@ -1213,8 +1268,17 @@ async function loadState() {
   const serverState = await response.json();
   Object.assign(state, serverState);
   state.tasks = state.tasks || [];
+  state.tasks = state.tasks.map((task) => ({
+    ...task,
+    owner: task.owner || task.assignee || "",
+    description: task.description || ""
+  }));
   state.checklists = state.checklists || [];
   state.reminders = state.reminders || [];
+  state.reminders = state.reminders.map((reminder) => ({
+    ...reminder,
+    priority: reminder.priority || "Medium"
+  }));
   state.risks = state.risks || [];
   state.dependencies = state.dependencies || [];
   state.escalations = state.escalations || [];
@@ -1324,8 +1388,8 @@ async function generateMomWithAi() {
       body: JSON.stringify({
         title: document.getElementById("meetingTitle").value.trim(),
         projectName: projectNameById(projectId),
-        date: readDateField("meetingDateDisplay", "meetingDatePick")
-          ? formatDisplayDate(readDateField("meetingDateDisplay", "meetingDatePick"))
+        date: document.getElementById("meetingDate").value
+          ? formatDisplayDate(document.getElementById("meetingDate").value)
           : "",
         participants: document.getElementById("meetingParticipants").value.trim(),
         facilitator: document.getElementById("meetingFacilitator").value.trim(),
@@ -1445,7 +1509,7 @@ function exportAsCsv() {
       "Task",
       projectNameById(item.projectId),
       item.title,
-      item.assignee || "",
+      item.owner || item.assignee || "",
       item.status,
       item.dueDate || "",
       "",
@@ -1549,7 +1613,8 @@ taskForm.addEventListener("submit", (event) => {
     id: editingTaskId || uid("task"),
     projectId,
     title: document.getElementById("taskTitle").value.trim(),
-    assignee: document.getElementById("taskAssignee").value.trim(),
+    owner: document.getElementById("taskOwner").value.trim(),
+    description: document.getElementById("taskDescription").value.trim(),
     dueDate: document.getElementById("taskDueDate").value,
     status: document.getElementById("taskStatus").value
   };
@@ -1603,6 +1668,7 @@ reminderForm.addEventListener("submit", (event) => {
     dueDate: document.getElementById("reminderDueDate").value,
     frequency: document.getElementById("reminderFrequency").value,
     status: document.getElementById("reminderStatus").value,
+    priority: document.getElementById("reminderPriority").value || "Medium",
     lastCompletedOn: ""
   };
   if (editingReminderId) {
@@ -1708,6 +1774,17 @@ generateMomBtn.addEventListener("click", generateMomWithAi);
   el.addEventListener("input", renderTasksSegment);
   el.addEventListener("change", renderTasksSegment);
 });
+[
+  ownerFilterEl,
+  taskDateFilterEl,
+  taskProjectQuickFilterEl,
+  taskStatusQuickFilterEl,
+  reminderProjectFilterEl,
+  reminderPriorityFilterEl
+].forEach((el) => {
+  el.addEventListener("input", renderTasksSegment);
+  el.addEventListener("change", renderTasksSegment);
+});
 [checklistSearchEl, checklistStatusFilterEl].forEach((el) => {
   el.addEventListener("input", renderTasksSegment);
   el.addEventListener("change", renderTasksSegment);
@@ -1716,7 +1793,6 @@ generateMomBtn.addEventListener("click", generateMomWithAi);
   el.addEventListener("input", renderTasksSegment);
   el.addEventListener("change", renderTasksSegment);
 });
-ownerFilterEl.addEventListener("input", renderTasksSegment);
 [riskSearchEl, riskSeverityFilterEl].forEach((el) => {
   el.addEventListener("input", () => {
     renderMatrixList(state.risks, riskListEl, "risks");
@@ -1732,7 +1808,6 @@ ownerFilterEl.addEventListener("input", renderTasksSegment);
 
 bindDateField("projectStartDisplay", "projectStartPick");
 bindDateField("projectEndDisplay", "projectEndPick");
-bindDateField("meetingDateDisplay", "meetingDatePick");
 
 todayLabelEl.textContent = new Date().toLocaleDateString(undefined, {
   weekday: "short",
