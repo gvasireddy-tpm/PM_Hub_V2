@@ -5,8 +5,98 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>PM Hub</title>
   <link rel="stylesheet" href="styles.css">
+  <style>
+    /* Horizontal top navbar */
+    .top-navbar {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      height: 44px;
+      background: linear-gradient(90deg, #1c3faa, #3b5bdb);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 20px;
+      z-index: 1000;
+      box-shadow: 0 2px 8px rgba(28,63,170,0.18);
+    }
+    .nav-brand {
+      display: flex; align-items: center; gap: 8px;
+      color: #fff; font-size: 14px; font-weight: 600; letter-spacing: .3px;
+    }
+    .nav-brand-sub {
+      font-size: 11px; font-weight: 400;
+      color: rgba(255,255,255,0.6);
+      margin-left: 4px;
+    }
+    .nav-signout-btn {
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 5px 14px;
+      background: rgba(255,255,255,0.12);
+      color: #fff;
+      border: 1px solid rgba(255,255,255,0.25);
+      border-radius: 20px;
+      font-size: 12px; font-weight: 500; cursor: pointer;
+      transition: background .2s;
+    }
+    .nav-signout-btn:hover { background: rgba(255,255,255,0.22); }
+    /* Push app shell down below navbar */
+    body { padding-top: 44px; }
+
+    /* Modal overlay */
+    .logout-overlay {
+      display: none; position: fixed; inset: 0;
+      background: rgba(10,20,60,0.45);
+      z-index: 9999; align-items: center; justify-content: center;
+    }
+    .logout-overlay.show { display: flex; }
+    .logout-modal {
+      background: #fff; border-radius: 14px;
+      padding: 2rem 2rem 1.5rem;
+      width: 100%; max-width: 340px;
+      box-shadow: 0 12px 40px rgba(28,63,170,0.15);
+      text-align: center;
+      animation: popIn .18s ease;
+    }
+    @keyframes popIn {
+      from { transform: scale(.94); opacity: 0; }
+      to   { transform: scale(1);   opacity: 1; }
+    }
+    .logout-icon {
+      font-size: 28px; width: 52px; height: 52px;
+      background: #fff0f0; border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      margin: 0 auto 1rem;
+    }
+    .logout-modal h3 { font-size: 18px; color: #1a1f3a; margin-bottom: .4rem; }
+    .logout-modal p  { font-size: 13px; color: #7a8299; line-height: 1.55; margin-bottom: 1.5rem; }
+    .modal-actions   { display: flex; gap: 10px; }
+    .btn-stay {
+      flex: 1; padding: 10px;
+      background: #f4f7ff; color: #3b5bdb;
+      border: 1px solid #d4daf0; border-radius: 8px;
+      font-size: 13px; font-weight: 500; cursor: pointer;
+      transition: background .2s;
+    }
+    .btn-stay:hover { background: #eef2ff; }
+    .btn-signout {
+      flex: 1; padding: 10px;
+      background: linear-gradient(90deg,#c92a2a,#e03131);
+      color: #fff; border: none; border-radius: 8px;
+      font-size: 13px; font-weight: 500; cursor: pointer;
+      transition: opacity .2s;
+    }
+    .btn-signout:hover { opacity: .88; }
+  </style>
 </head>
 <body>
+  <!-- Horizontal top navbar -->
+  <nav class="top-navbar">
+    <div class="nav-brand">
+      ⬡ PM Hub <span class="nav-brand-sub">Project Management Suite</span>
+    </div>
+    <button type="button" class="nav-signout-btn" onclick="confirmLogout()">⏻ Sign out</button>
+  </nav>
+
   <div class="app-shell">
     <aside class="sidebar">
       <div class="brand">
@@ -542,6 +632,33 @@
       </section>
     </main>
   </div>
+  <!-- Logout confirmation modal -->
+  <div class="logout-overlay" id="logoutOverlay">
+    <div class="logout-modal">
+      <div class="logout-icon">⏻</div>
+      <h3>Sign out?</h3>
+      <p>You'll be returned to the login page.<br/>Any unsaved changes will be lost.</p>
+      <div class="modal-actions">
+        <button class="btn-stay" onclick="cancelLogout()">Stay here</button>
+        <button class="btn-signout" onclick="doLogout()">Yes, sign out</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    function confirmLogout() {
+      document.getElementById('logoutOverlay').classList.add('show');
+    }
+    function cancelLogout() {
+      document.getElementById('logoutOverlay').classList.remove('show');
+    }
+    function doLogout() {
+      window.location.href = '/logout';
+    }
+    document.getElementById('logoutOverlay').addEventListener('click', function(e) {
+      if (e.target === this) cancelLogout();
+    });
+  </script>
   <script src="app.js"></script>
 </body>
 </html>

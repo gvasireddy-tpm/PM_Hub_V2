@@ -1,166 +1,272 @@
 {
   "projects": [
     {
-      "id": "project-1",
-      "name": "Dynatrace",
-      "owner": "Anil",
-      "startDate": "2026-06-01",
-      "endDate": "2026-12-31",
+      "id": "project-1776687245744-2z13y",
+      "name": "SAP BTP AI Automation",
+      "owner": "Dhruv",
+      "startDate": "0026-04-15",
+      "endDate": "2026-10-30",
       "status": "Active",
       "notes": "",
       "colorKey": "blue"
     },
     {
-      "id": "project-1780318254976-5a7sv",
+      "id": "project-1776687313555-7231o",
       "name": "Osprey",
-      "owner": "On-site team",
-      "startDate": "2026-06-02",
+      "owner": "Nalluri Bhargav",
+      "startDate": "",
       "endDate": "",
       "status": "On Hold",
       "notes": "",
       "colorKey": "green"
     },
     {
-      "id": "project-1780318270343-tnzz5",
-      "name": "AI Automation",
-      "owner": "Dhruv",
-      "startDate": "2026-05-14",
-      "endDate": "",
+      "id": "project-1776687386938-42vw3",
+      "name": "Joule for Developer",
+      "owner": "Jaya Prakash",
+      "startDate": "2026-02-02",
+      "endDate": "2026-08-15",
+      "status": "Active",
+      "notes": "Already with TQ for Approval",
+      "colorKey": "orange"
+    },
+    {
+      "id": "project-1776687440543-0ioia",
+      "name": "Kyma",
+      "owner": "Mahesh Ramineni",
+      "startDate": "2026-03-09",
+      "endDate": "2026-08-15",
+      "status": "Active",
+      "notes": "Kubernetes related activity",
+      "colorKey": "purple"
+    },
+    {
+      "id": "project-1776687483998-1zjdc",
+      "name": "Dynatrace",
+      "owner": "Tripti",
+      "startDate": "2026-01-01",
+      "endDate": "2026-12-31",
       "status": "Active",
       "notes": "",
-      "colorKey": "orange"
+      "colorKey": "teal"
     }
   ],
   "tasks": [
     {
-      "id": "task-1780316025757-a73y1",
-      "projectId": "project-1",
-      "title": "cdcsd",
-      "assignee": "vdsvds",
-      "dueDate": "2026-06-17",
-      "status": "in_progress"
+      "id": "task-1776703625785-vkw16",
+      "projectId": "project-1776687245744-2z13y",
+      "title": "Dhruv Challenges",
+      "assignee": "Dhruv",
+      "dueDate": "2026-04-20",
+      "status": "open",
+      "owner": "Dhruv",
+      "description": ""
     },
     {
-      "id": "task-1780316076158-ybbw5",
-      "projectId": "project-1",
-      "title": "xvfdgf",
-      "assignee": "dvdfv",
+      "id": "task-1776703647142-zfd54",
+      "projectId": "project-1776687386938-42vw3",
+      "title": "TQ Approval",
+      "assignee": "Rayudu",
+      "dueDate": "2026-04-20",
+      "status": "in_progress",
+      "owner": "Rayudu",
+      "description": ""
+    },
+    {
+      "id": "task-1776703671262-8o1xb",
+      "projectId": "project-1776687440543-0ioia",
+      "title": "Mahesh to add dev to call",
+      "assignee": "Mahesh",
+      "dueDate": "2026-04-20",
+      "status": "closed",
+      "owner": "Mahesh",
+      "description": ""
+    },
+    {
+      "id": "task-1776777809388-nt0ic",
+      "projectId": "project-1776687245744-2z13y",
+      "title": "JIRA dashboard creation",
+      "assignee": "Goda",
+      "dueDate": "2026-04-21",
+      "status": "closed",
+      "owner": "Goda",
+      "description": ""
+    },
+    {
+      "id": "task-1776778886560-yhmu5",
+      "projectId": "project-1776687245744-2z13y",
+      "title": "Architectural diagram preparation",
+      "assignee": "Dhruv",
+      "dueDate": "2026-04-21",
+      "status": "in_progress",
+      "owner": "Dhruv",
+      "description": ""
+    },
+    {
+      "id": "task-1776779822597-zopql",
+      "projectId": "project-1776687245744-2z13y",
+      "title": "Identify epics, user stories and tasks",
+      "assignee": "Goda",
+      "dueDate": "2026-04-22",
+      "status": "in_progress",
+      "owner": "Goda",
+      "description": ""
+    },
+    {
+      "id": "task-1776782261468-htd1t",
+      "projectId": "project-1776687245744-2z13y",
+      "title": "Reverse KT",
+      "assignee": "Junaid",
+      "dueDate": "2026-04-20",
+      "status": "closed",
+      "owner": "Junaid",
+      "description": ""
+    },
+    {
+      "id": "task-1776782306254-et58j",
+      "projectId": "project-1776687245744-2z13y",
+      "title": "Work on the feedback from reverse KT",
+      "assignee": "Dhruv",
+      "dueDate": "2026-04-22",
+      "status": "in_progress",
+      "owner": "Dhruv",
+      "description": ""
+    },
+    {
+      "id": "task-1776782975780-q9bt8",
+      "projectId": "project-1776687245744-2z13y",
+      "title": "Identify the team capabilities",
+      "assignee": "Dhruv and Safa",
+      "dueDate": "2026-04-22",
+      "status": "open",
+      "owner": "Dhruv and Safa",
+      "description": ""
+    },
+    {
+      "id": "task-1776783008367-xm2u5",
+      "projectId": "project-1776687245744-2z13y",
+      "title": "Assign Tasks to team",
+      "assignee": "Dhruv",
+      "dueDate": "2026-04-24",
+      "status": "open",
+      "owner": "Dhruv",
+      "description": ""
+    },
+    {
+      "id": "task-1776783127776-vr3up",
+      "projectId": "project-1776687245744-2z13y",
+      "title": "Identify Tools & Technology",
+      "assignee": "Dhruv & Safa",
+      "dueDate": "2026-04-22",
+      "status": "open",
+      "owner": "Dhruv & Safa",
+      "description": ""
+    },
+    {
+      "id": "task-1776783167699-y899i",
+      "projectId": "project-1776687245744-2z13y",
+      "title": "Access requests for Team",
+      "assignee": "Everyone",
+      "dueDate": "2026-04-22",
+      "status": "open",
+      "owner": "Everyone",
+      "description": ""
+    },
+    {
+      "id": "task-1780383384514-xhtgi",
+      "projectId": "project-1776687245744-2z13y",
+      "title": "Team to raise bitbucket access to be raised (to SASA project)",
+      "assignee": "Dhruv",
       "dueDate": "2026-06-03",
-      "status": "blocked"
-    },
-    {
-      "id": "task-1780318281538-9s0yh",
-      "projectId": "project-1780318254976-5a7sv",
-      "title": "czdfdsf",
-      "assignee": "fdsfds",
-      "dueDate": "2026-06-01",
-      "status": "open"
-    },
-    {
-      "id": "task-1780318288853-cezbp",
-      "projectId": "project-1780318270343-tnzz5",
-      "title": "fsdfsd",
-      "assignee": "dsfsdf",
-      "dueDate": "2026-06-02",
-      "status": "open"
-    },
-    {
-      "id": "task-1780318311193-d7ohb",
-      "projectId": "project-1780318270343-tnzz5",
-      "title": "vxcvcx",
-      "assignee": "xcvcxv",
-      "dueDate": "2026-06-02",
-      "status": "open"
-    },
-    {
-      "id": "task-1780318320636-lnlf1",
-      "projectId": "project-1",
-      "title": "vxcvcvc",
-      "assignee": "vcxvdvds",
-      "dueDate": "2026-06-12",
-      "status": "open"
+      "status": "open",
+      "owner": "Dhruv",
+      "description": ""
     }
   ],
   "checklists": [
     {
-      "id": "checklist-1780316033920-hv1ko",
-      "projectId": "project-1",
-      "title": "fdsfds",
-      "owner": "fdsfd",
-      "dueDate": "2026-06-10",
+      "id": "checklist-1780383332838-wh1b7",
+      "projectId": "project-1776687245744-2z13y",
+      "title": "Integration suite credentials shared by Sujeeth and the details will be share to Junaid",
+      "owner": "Dhruv/Sujeeth",
+      "dueDate": "2026-06-02",
+      "status": "open"
+    },
+    {
+      "id": "checklist-1780383429653-2z409",
+      "projectId": "project-1776687245744-2z13y",
+      "title": "Goda-IRIS ticket and solman dashboard ticket screenshot",
+      "owner": "Goda",
+      "dueDate": "2026-06-02",
       "status": "open"
     }
   ],
   "reminders": [
     {
-      "id": "reminder-1780316043587-maxks",
-      "projectId": "project-1",
-      "title": "fdsfs",
-      "owner": "fdsfsd",
-      "dueDate": "2026-06-01",
+      "id": "reminder-1776783066387-syg43",
+      "projectId": "project-1776687245744-2z13y",
+      "title": "Target to start development by 24-ASpr",
+      "owner": "Dhruv",
+      "dueDate": "2026-04-24",
       "frequency": "none",
-      "status": "open",
-      "lastCompletedOn": ""
+      "status": "closed",
+      "lastCompletedOn": "",
+      "priority": "Medium"
     },
     {
-      "id": "reminder-1780316052540-4ur7u",
-      "projectId": "project-1",
-      "title": "gfrgr",
-      "owner": "grgrete",
+      "id": "reminder-1780383356428-hrpmr",
+      "projectId": "project-1776687245744-2z13y",
+      "title": "Remind BE arch diagram needed to be prepared by Junaid",
+      "owner": "Junaid",
+      "dueDate": "2026-06-03",
+      "frequency": "none",
+      "status": "open",
+      "lastCompletedOn": "",
+      "priority": "Medium"
+    },
+    {
+      "id": "reminder-1780383403105-hou9w",
+      "projectId": "project-1776687245744-2z13y",
+      "title": "Dhruv to provide KT on the process once have the clarity",
+      "owner": "Dhruv",
       "dueDate": "2026-06-02",
       "frequency": "none",
       "status": "open",
-      "lastCompletedOn": ""
-    },
-    {
-      "id": "reminder-1780316059950-uhmpz",
-      "projectId": "project-1",
-      "title": "sdfdgf",
-      "owner": "gfdgfd",
-      "dueDate": "2026-06-11",
-      "frequency": "none",
-      "status": "open",
-      "lastCompletedOn": ""
+      "lastCompletedOn": "",
+      "priority": "Medium"
     }
   ],
-  "risks": [
-    {
-      "id": "matrix-1780316095080-k1qu6",
-      "projectId": "project-1",
-      "type": "risks",
-      "title": "fbfdgf",
-      "severity": "Low",
-      "owner": "fdgfd",
-      "targetDate": "2026-06-18",
-      "mitigation": ""
-    }
-  ],
+  "risks": [],
   "dependencies": [],
   "escalations": [],
   "meetings": [
     {
-      "id": "meeting-1780318222672-aq1gt",
-      "projectId": "project-1",
-      "title": "sfsdgfd",
+      "id": "meeting-1780398803037-t9y8b",
+      "projectId": "project-1776687483998-1zjdc",
+      "title": "DT_Daily Standup",
       "date": "2026-06-01",
-      "participants": "gdgfd",
-      "agenda": "hgfh",
-      "notes": "gdfg",
-      "actionItems": "gdgdf",
-      "filePath": "meetings/2026-06-01T12-50-29-906Z_dynatrace_sfsdgfd.md",
-      "updatedAt": "2026-06-01T12:50:29.900Z"
+      "participants": "Goda, Tripti, Anil, Anderson, Bhavya",
+      "facilitator": "Tejaswi",
+      "rawNotes": "Anil to assign tasks to Shiva and track on regualr basis.\nCloud connector jira must be completed in the current sprint.\nunified dashboard jira will be needing another sprint time.",
+      "agenda": "",
+      "notes": "",
+      "actionItems": "Anil to assign task to Shiva and track his work.\ncleanup the jira dashboard for the sprint, close all that got completed.",
+      "filePath": "meetings/2026-06-02T11-13-24-733Z_dynatrace_dt_daily-standup.md",
+      "updatedAt": "2026-06-02T11:13:23.037Z"
     },
     {
-      "id": "meeting-1780318214996-i5iox",
-      "projectId": "project-1",
-      "title": "fdfd",
+      "id": "meeting-1780398578101-voouw",
+      "projectId": "project-1776687245744-2z13y",
+      "title": "Daily standup-01Jun26",
       "date": "2026-06-01",
-      "participants": "fdsfd",
-      "agenda": "fdfs",
-      "notes": "fdsfds",
-      "actionItems": "fsdsd",
-      "filePath": "meetings/2026-06-01T12-50-14-998Z_dynatrace_fdfd.md",
-      "updatedAt": "2026-06-01T12:50:14.996Z"
+      "participants": "Goda, Dhruv, Junaid, Zeki, Dhruvi",
+      "facilitator": "Goda",
+      "rawNotes": "### Action Items\n\n- [ ]  Goda - Provide screenshots of IRIS ticket dashboard showing ticket details and description\n- [ ]  Goda - Provide screenshots of solman\n- [ ]  Sujith to share integration suite credentials\n- [ ]  Junaid to provide backend architectural diagram\n- [ ]  Raise request for Bitbucket access - evryone in the team\n- [ ]  Dhruv to provide knowledge transfer session on Bitbucket usage for team members who primarily use GitHub\n- [ ]  Kartheek (or team member) to create test tickets in dev/sandbox environment for testing purposes\n- [ ]  Junaid - after checking, ping internal group about pending items and credential status\n\n### Database Integration and Security Approach\n\n- Team is currently using local JSON files for integration and will transition to JNJ DB when code is handed to SASA team\n- SASA team will handle database credentials storage and encryption using SSH and hash keys for database connections\n\n### Testing Environment Setup\n\n- Team needs to create test tickets and requests in development environment (sandbox, not production) for testing purposes, take help of Kartheek if needed\n- Dhruv's team will not have access to production environment for testing\n\n### Team Progress Updates\n\n**Junaid’s Update:**\n\n- Working on integration to fetch high-speed data and pass it to latest system\n- Testing blocked due to high-speed system not working\n- Requested Zaki to help get credentials added\n- Currently exploring if any modifications needed in counter or similar components\n- Missing IRS-related credentials needed to proceed\n\n**Zaki's Update:**\n\n- Checking Jira tickets and approving requests\n- Tested IDC speed but encountering authentication issues - unable to get F token due to credential problems\n- Challenge is blocking ability to trigger flows, which is needed to make progress\n- Issue was pinged in team channel\n\n**Dhruvi's Update:**\n\n- Reviewed meeting recording and API documentation shared by team\n- Analyzing APIs and understanding integration flow\n- Ready to start implementation once credentials are available\n\n### Access and Tooling Dependencies\n\n- Multiple team members blocked waiting for credentials\n- Bitbucket access is needed for code collaboration and tracking contributions\n- Team can continue local development for 1-2 days while access approvals are processed\n- Bitbucket will provide better visibility into who performed what work compared to manual document checking",
+      "agenda": "Daily Standup with SAP BTP AI Automation team",
+      "notes": "",
+      "actionItems": "- [ ]  Goda - Provide screenshots of IRIS ticket dashboard showing ticket details and description\n- [ ]  Goda - Provide screenshots of solman\n- [ ]  Sujith to share integration suite credentials\n- [ ]  Junaid to provide backend architectural diagram\n- [ ]  Raise request for Bitbucket access - evryone in the team\n- [ ]  Dhruv to provide knowledge transfer session on Bitbucket usage for team members who primarily use GitHub\n- [ ]  Kartheek (or team member) to create test tickets in dev/sandbox environment for testing purposes\n- [ ]  Junaid - after checking, ping internal group about pending items and credential status",
+      "filePath": "meetings/2026-06-02T11-09-51-860Z_sap-btp-ai-automation_daily-standup-01jun26.md",
+      "updatedAt": "2026-06-02T11:09:38.101Z"
     }
   ]
 }

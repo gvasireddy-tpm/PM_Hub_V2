@@ -1,0 +1,146 @@
+
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500&display=swap');
+  *{box-sizing:border-box;margin:0;padding:0;}
+  .wrap{display:flex;min-height:520px;border-radius:var(--border-radius-lg);overflow:hidden;border:0.5px solid #dde3f0;}
+  .panel-left{width:45%;background:linear-gradient(160deg,#1c3faa 0%,#3b5bdb 70%,#4c6ef5 100%);padding:2.5rem;display:flex;flex-direction:column;justify-content:space-between;position:relative;overflow:hidden;}
+  .blob{position:absolute;right:-40px;top:20px;width:170px;height:170px;background:rgba(255,255,255,0.1);border-radius:50%;}
+  .blob2{position:absolute;right:40px;bottom:-40px;width:110px;height:110px;background:rgba(255,255,255,0.07);border-radius:50%;}
+  .blob3{position:absolute;left:-20px;bottom:80px;width:80px;height:80px;background:rgba(255,255,255,0.06);border-radius:50%;}
+  .brand{position:relative;z-index:1;}
+  .logo-row{display:flex;align-items:center;gap:10px;margin-bottom:2rem;}
+  .logo-box{width:38px;height:38px;background:rgba(255,255,255,0.18);border-radius:8px;display:flex;align-items:center;justify-content:center;}
+  .logo-box i{font-size:18px;color:#fff;}
+  .logo-text{font-family:'DM Sans',sans-serif;font-size:16px;font-weight:500;color:#fff;}
+  .logo-sub{font-family:'DM Sans',sans-serif;font-size:11px;color:rgba(255,255,255,0.55);margin-top:1px;}
+  .brand h1{font-family:'DM Serif Display',serif;font-size:28px;color:#fff;font-weight:400;line-height:1.25;margin-bottom:.75rem;}
+  .brand h1 em{font-style:italic;color:rgba(255,255,255,0.72);}
+  .brand p{font-family:'DM Sans',sans-serif;font-size:13px;color:rgba(255,255,255,0.68);line-height:1.65;font-weight:300;}
+  .feats{position:relative;z-index:1;}
+  .feat{display:flex;align-items:center;gap:9px;margin-bottom:.6rem;}
+  .feat-dot{width:6px;height:6px;border-radius:50%;background:rgba(255,255,255,0.45);flex-shrink:0;}
+  .feat span{font-family:'DM Sans',sans-serif;font-size:12px;color:rgba(255,255,255,0.72);font-weight:300;}
+  .panel-right{flex:1;background:#f4f7ff;padding:2.75rem 2.5rem;display:flex;flex-direction:column;justify-content:center;}
+  .form-head{margin-bottom:1.75rem;}
+  .eyebrow{font-family:'DM Sans',sans-serif;font-size:11px;color:#3b5bdb;text-transform:uppercase;letter-spacing:2px;font-weight:500;margin-bottom:.4rem;}
+  .form-head h2{font-family:'DM Serif Display',serif;font-size:22px;color:#1a1f3a;font-weight:400;}
+  .form-head p{font-family:'DM Sans',sans-serif;font-size:13px;color:#7a8299;margin-top:.3rem;}
+  .field{margin-bottom:1.1rem;}
+  .field label{display:block;font-family:'DM Sans',sans-serif;font-size:11px;color:#5a6280;text-transform:uppercase;letter-spacing:1.5px;font-weight:500;margin-bottom:.45rem;}
+  .input-wrap{position:relative;}
+  .input-wrap i.ico{position:absolute;left:11px;top:50%;transform:translateY(-50%);font-size:15px;color:#a0a8c0;pointer-events:none;}
+  .input-wrap input{width:100%;padding:10px 12px 10px 35px;font-family:'DM Sans',sans-serif;font-size:14px;border:1px solid #d4daf0;border-radius:8px;background:#fff;color:#1a1f3a;outline:none;transition:border-color .2s,box-shadow .2s;}
+  .input-wrap input:focus{border-color:#3b5bdb;box-shadow:0 0 0 3px rgba(59,91,219,.12);}
+  .input-wrap input::placeholder{color:#b8bdd4;}
+  .eye-btn{position:absolute;right:10px;top:50%;transform:translateY(-50%);background:none;border:none;cursor:pointer;color:#a0a8c0;padding:2px;font-size:15px;}
+  .btn-login{width:100%;padding:11px;background:linear-gradient(90deg,#1c3faa,#3b5bdb);color:#fff;border:none;border-radius:8px;font-family:'DM Sans',sans-serif;font-size:14px;font-weight:500;cursor:pointer;letter-spacing:.4px;transition:opacity .2s,transform .1s;margin-top:.25rem;}
+  .btn-login:hover{opacity:.88;}
+  .btn-login:active{transform:scale(.99);}
+  .btn-login:disabled{opacity:.6;cursor:not-allowed;}
+  .msg{padding:9px 12px;border-radius:8px;font-family:'DM Sans',sans-serif;font-size:13px;margin-bottom:.9rem;display:none;}
+  .msg.error{background:#fef0f0;color:#c0392b;border:1px solid #f5c6c6;}
+  .msg.success{background:#eef4ff;color:#1c3faa;border:1px solid #b8caf8;}
+  .divider{display:flex;align-items:center;gap:10px;margin:1.1rem 0;}
+  .divider hr{flex:1;border:none;border-top:1px solid #e2e8f5;}
+  .divider span{font-family:'DM Sans',sans-serif;font-size:11px;color:#aab0c8;}
+  .metric-pills{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:.5rem;}
+  .pill{padding:8px 6px;border-radius:8px;text-align:center;}
+  .pill-num{font-family:'DM Sans',sans-serif;font-size:16px;font-weight:500;color:#1a1f3a;}
+  .pill-lbl{font-family:'DM Sans',sans-serif;font-size:10px;color:#7a8299;margin-top:2px;}
+  .pill.b{background:#eef2ff;}
+  .pill.y{background:#fffbe6;}
+  .pill.p{background:#fdf4ff;}
+  .pill.g{background:#f0faf5;}
+  .footer-note{font-family:'DM Sans',sans-serif;font-size:11px;color:#aab0c8;text-align:center;margin-top:1.25rem;}
+</style>
+
+<div class="wrap">
+  <div class="panel-left">
+    <div class="blob"></div><div class="blob2"></div><div class="blob3"></div>
+    <div class="brand">
+      <div class="logo-row">
+        <div class="logo-box"><i class="ti ti-layout-dashboard" aria-hidden="true"></i></div>
+        <div>
+          <div class="logo-text">PM Hub</div>
+          <div class="logo-sub">Project Management Suite</div>
+        </div>
+      </div>
+      <h1>Your Portfolio<br><em>Command Center</em></h1>
+      <p>Instant project visibility, priorities, and recurring follow-up rhythm — all in one place.</p>
+    </div>
+    <div class="feats">
+      <div class="feat"><div class="feat-dot"></div><span>Dashboard · Projects · Tasks</span></div>
+      <div class="feat"><div class="feat-dot"></div><span>Kanban Task Board</span></div>
+      <div class="feat"><div class="feat-dot"></div><span>Risk &amp; Matrix Tracking</span></div>
+      <div class="feat"><div class="feat-dot"></div><span>Import / Export JSON &amp; CSV</span></div>
+    </div>
+  </div>
+
+  <div class="panel-right">
+    <div class="form-head">
+      <div class="eyebrow">Welcome back</div>
+      <h2>Sign in to PM Hub</h2>
+      <p>Enter your credentials to access your dashboard</p>
+    </div>
+
+    <div class="msg" id="msg"></div>
+
+    <div class="field">
+      <label>Username</label>
+      <div class="input-wrap">
+        <i class="ti ti-user ico" aria-hidden="true"></i>
+        <input type="text" id="username" placeholder="Enter username" autocomplete="username"/>
+      </div>
+    </div>
+
+    <div class="field">
+      <label>Password</label>
+      <div class="input-wrap">
+        <i class="ti ti-lock ico" aria-hidden="true"></i>
+        <input type="password" id="password" placeholder="Enter password" autocomplete="current-password"/>
+        <button class="eye-btn" id="togglePwd" aria-label="Toggle password visibility">
+          <i class="ti ti-eye" id="eyeIcon" aria-hidden="true"></i>
+        </button>
+      </div>
+    </div>
+
+    <button class="btn-login" id="loginBtn" onclick="handleLogin()">Sign in to Dashboard →</button>
+
+    <div class="divider"><hr><span>your workspace at a glance</span><hr></div>
+
+    <div class="metric-pills">
+      <div class="pill b"><div class="pill-num">6</div><div class="pill-lbl">Projects</div></div>
+      <div class="pill y"><div class="pill-num">0</div><div class="pill-lbl">Overdue</div></div>
+      <div class="pill p"><div class="pill-num">4</div><div class="pill-lbl">Tasks</div></div>
+      <div class="pill g"><div class="pill-num">0</div><div class="pill-lbl">Risks</div></div>
+    </div>
+
+    <p class="footer-note">Secured · PM Hub V2 · Auto-save enabled</p>
+  </div>
+</div>
+
+<script>
+  document.getElementById('togglePwd').addEventListener('click',function(){
+    const p=document.getElementById('password');
+    const ic=document.getElementById('eyeIcon');
+    if(p.type==='password'){p.type='text';ic.className='ti ti-eye-off';}
+    else{p.type='password';ic.className='ti ti-eye';}
+  });
+  document.getElementById('password').addEventListener('keydown',function(e){if(e.key==='Enter')handleLogin();});
+  document.getElementById('username').addEventListener('keydown',function(e){if(e.key==='Enter')handleLogin();});
+  function handleLogin(){
+    const u=document.getElementById('username').value.trim();
+    const p=document.getElementById('password').value;
+    const btn=document.getElementById('loginBtn');
+    if(!u||!p){showMsg('error','Please enter both username and password.');return;}
+    btn.textContent='Signing in...';btn.disabled=true;
+    setTimeout(()=>{
+      if(u==='asdf'&&p==='asdf1234'){showMsg('success','✓ Login successful! Redirecting to Dashboard...');}
+      else{showMsg('error','Invalid credentials. Please try again.');btn.textContent='Sign in to Dashboard →';btn.disabled=false;}
+    },800);
+  }
+  function showMsg(type,text){
+    const m=document.getElementById('msg');
+    m.className='msg '+type;m.textContent=text;m.style.display='block';
+  }
+</script>
