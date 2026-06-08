@@ -86,6 +86,68 @@
       transition: opacity .2s;
     }
     .btn-signout:hover { opacity: .88; }
+
+    /* ── Mobile responsive ── */
+    @media (max-width: 768px) {
+      /* Navbar */
+      .top-navbar { padding: 0 12px; }
+      .nav-brand-sub { display: none; }
+
+      /* Stack sidebar + content vertically */
+      .app-shell {
+        flex-direction: column !important;
+      }
+
+      /* Sidebar becomes horizontal scrollable top bar */
+      .sidebar {
+        width: 100% !important;
+        height: auto !important;
+        flex-direction: row !important;
+        overflow-x: auto;
+        overflow-y: hidden;
+        padding: 8px 12px !important;
+        border-right: none !important;
+        border-bottom: 1px solid #e2e8f5;
+        gap: 6px;
+        flex-wrap: nowrap;
+        align-items: center;
+      }
+
+      /* Hide brand block on mobile — already in navbar */
+      .sidebar .brand { display: none !important; }
+
+      /* Menu becomes horizontal */
+      .sidebar .menu {
+        display: flex !important;
+        flex-direction: row !important;
+        gap: 6px;
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        width: 100%;
+      }
+
+      .menu-item {
+        white-space: nowrap;
+        flex-shrink: 0;
+        font-size: 12px !important;
+        padding: 6px 12px !important;
+      }
+
+      /* Main content full width */
+      .content { width: 100% !important; }
+
+      /* Topbar actions wrap */
+      .top-actions {
+        flex-wrap: wrap;
+        gap: 6px;
+      }
+
+      /* KPI grid 2 columns on mobile */
+      .kpi-grid { grid-template-columns: repeat(2, 1fr) !important; }
+
+      /* Triple panels stack */
+      .triple { flex-direction: column !important; }
+    }
   </style>
 </head>
 <body>

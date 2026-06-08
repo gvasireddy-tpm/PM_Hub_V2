@@ -1,0 +1,664 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PM Hub</title>
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    /* Horizontal top navbar */
+    .top-navbar {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      height: 44px;
+      background: linear-gradient(90deg, #1c3faa, #3b5bdb);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 20px;
+      z-index: 1000;
+      box-shadow: 0 2px 8px rgba(28,63,170,0.18);
+    }
+    .nav-brand {
+      display: flex; align-items: center; gap: 8px;
+      color: #fff; font-size: 14px; font-weight: 600; letter-spacing: .3px;
+    }
+    .nav-brand-sub {
+      font-size: 11px; font-weight: 400;
+      color: rgba(255,255,255,0.6);
+      margin-left: 4px;
+    }
+    .nav-signout-btn {
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 5px 14px;
+      background: rgba(255,255,255,0.12);
+      color: #fff;
+      border: 1px solid rgba(255,255,255,0.25);
+      border-radius: 20px;
+      font-size: 12px; font-weight: 500; cursor: pointer;
+      transition: background .2s;
+    }
+    .nav-signout-btn:hover { background: rgba(255,255,255,0.22); }
+    /* Push app shell down below navbar */
+    body { padding-top: 44px; }
+
+    /* Modal overlay */
+    .logout-overlay {
+      display: none; position: fixed; inset: 0;
+      background: rgba(10,20,60,0.45);
+      z-index: 9999; align-items: center; justify-content: center;
+    }
+    .logout-overlay.show { display: flex; }
+    .logout-modal {
+      background: #fff; border-radius: 14px;
+      padding: 2rem 2rem 1.5rem;
+      width: 100%; max-width: 340px;
+      box-shadow: 0 12px 40px rgba(28,63,170,0.15);
+      text-align: center;
+      animation: popIn .18s ease;
+    }
+    @keyframes popIn {
+      from { transform: scale(.94); opacity: 0; }
+      to   { transform: scale(1);   opacity: 1; }
+    }
+    .logout-icon {
+      font-size: 28px; width: 52px; height: 52px;
+      background: #fff0f0; border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      margin: 0 auto 1rem;
+    }
+    .logout-modal h3 { font-size: 18px; color: #1a1f3a; margin-bottom: .4rem; }
+    .logout-modal p  { font-size: 13px; color: #7a8299; line-height: 1.55; margin-bottom: 1.5rem; }
+    .modal-actions   { display: flex; gap: 10px; }
+    .btn-stay {
+      flex: 1; padding: 10px;
+      background: #f4f7ff; color: #3b5bdb;
+      border: 1px solid #d4daf0; border-radius: 8px;
+      font-size: 13px; font-weight: 500; cursor: pointer;
+      transition: background .2s;
+    }
+    .btn-stay:hover { background: #eef2ff; }
+    .btn-signout {
+      flex: 1; padding: 10px;
+      background: linear-gradient(90deg,#c92a2a,#e03131);
+      color: #fff; border: none; border-radius: 8px;
+      font-size: 13px; font-weight: 500; cursor: pointer;
+      transition: opacity .2s;
+    }
+    .btn-signout:hover { opacity: .88; }
+  </style>
+</head>
+<body>
+  <!-- Horizontal top navbar -->
+  <nav class="top-navbar">
+    <div class="nav-brand">
+      ⬡ PM Hub <span class="nav-brand-sub">Project Management Suite</span>
+    </div>
+    <button type="button" class="nav-signout-btn" onclick="confirmLogout()">⏻ Sign out</button>
+  </nav>
+
+  <div class="app-shell">
+    <aside class="sidebar">
+      <div class="brand">
+        <h1>PM Hub</h1>
+        <p id="todayLabel">Today</p>
+      </div>
+      <nav class="menu">
+        <button type="button" class="menu-item active" data-target="dashboard-view">Dashboard</button>
+        <button type="button" class="menu-item" data-target="projects-view">Projects</button>
+        <button type="button" class="menu-item" data-target="tasks-view">Tasks</button>
+        <button type="button" class="menu-item" data-target="kanban-view">Kanban Task board</button>
+        <button type="button" class="menu-item" data-target="risk-view">Risk &amp; Matrix</button>
+        <button type="button" class="menu-item" data-target="meetings-view">Meetings &amp; MOM</button>
+      </nav>
+    </aside>
+
+    <main class="content">
+      <header class="topbar panel">
+        <div class="grow">
+          <h2 id="viewTitle">Dashboard</h2>
+          <p class="muted" id="viewSubtitle">Your day at a glance</p>
+        </div>
+        <div class="top-actions">
+          <span id="autosaveStatus" class="autosave-status" title="Changes save automatically every 5 seconds">Auto-save on</span>
+          <button type="button" id="importJsonBtn">Import JSON</button>
+          <input type="file" id="importJsonFile" accept=".json,application/json" hidden>
+          <button type="button" id="exportJsonBtn">Export JSON</button>
+          <button type="button" id="exportCsvBtn">Export CSV</button>
+          <button type="button" id="refreshBtn">Refresh</button>
+        </div>
+      </header>
+
+      <!-- Dashboard -->
+      <section id="dashboard-view" class="view-section">
+        <div class="panel hero-banner">
+          <div>
+            <h3>Portfolio Command Center</h3>
+            <p class="muted">Use the dashboard for instant project visibility, priorities, and recurring follow-up rhythm.</p>
+          </div>
+          <div class="hero-orb" aria-hidden="true"></div>
+        </div>
+        <div class="kpi-grid">
+          <div class="kpi-card blue"><span id="kpiOpen">0</span><p>Open tasks</p></div>
+          <div class="kpi-card yellow"><span id="kpiDueToday">0</span><p>Due today</p></div>
+          <div class="kpi-card red"><span id="kpiOverdue">0</span><p>Overdue</p></div>
+          <div class="kpi-card green"><span id="kpiCompleted">0</span><p>Completed</p></div>
+        </div>
+        <div class="panel ai-panel">
+          <div class="section-header">
+            <div>
+              <h3>Daily standup digest</h3>
+              <p class="muted small">AI summary from your tasks, reminders, and risks — ready for standup or EOD.</p>
+            </div>
+            <button type="button" class="primary" id="generateStandupBtn">✦ Generate standup</button>
+          </div>
+          <p id="standupAiHint" class="muted small"></p>
+          <div id="standupResult" class="ai-result hidden"></div>
+        </div>
+        <div class="triple">
+          <div class="panel soft">
+            <h3>Needs Attention</h3>
+            <div id="attentionList" class="stack"></div>
+          </div>
+          <div class="panel soft">
+            <h3>Reminders Due</h3>
+            <div id="reminderList" class="stack"></div>
+          </div>
+          <div class="panel soft">
+            <h3>Upcoming</h3>
+            <div id="upcomingList" class="stack"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Projects -->
+      <section id="projects-view" class="view-section hidden">
+        <div class="panel">
+          <div class="section-header">
+            <h3>Projects</h3>
+            <button type="button" class="primary icon-btn" id="showAddProjectBtn" title="Add a new project">+ Add Project</button>
+          </div>
+          <div id="projectFormPanel" class="form-panel hidden">
+            <h4 id="projectFormTitle">Add a Project</h4>
+            <form id="projectForm" class="grid" onsubmit="return false">
+              <div>
+                <label for="projectName">Project Name *</label>
+                <input type="text" id="projectName" placeholder="Enter project name" required>
+              </div>
+              <div>
+                <label for="projectOwner">Owner</label>
+                <input type="text" id="projectOwner" placeholder="Project owner">
+              </div>
+              <div>
+                <label for="projectStartDisplay">Start date (DD-MON-YYYY)</label>
+                <div class="date-field">
+                  <input type="text" id="projectStartDisplay" placeholder="e.g. 15-MAR-2026" autocomplete="off">
+                  <input type="date" id="projectStartPick" class="date-pick" title="Pick from calendar">
+                </div>
+              </div>
+              <div>
+                <label for="projectEndDisplay">End date (DD-MON-YYYY)</label>
+                <div class="date-field">
+                  <input type="text" id="projectEndDisplay" placeholder="e.g. 30-DEC-2026" autocomplete="off">
+                  <input type="date" id="projectEndPick" class="date-pick" title="Pick from calendar">
+                </div>
+              </div>
+              <div>
+                <label for="projectStatus">Status</label>
+                <select id="projectStatus">
+                  <option value="Active">Active</option>
+                  <option value="Planned">Planned</option>
+                  <option value="On Hold">On Hold</option>
+                  <option value="Closed">Closed</option>
+                </select>
+              </div>
+              <div style="grid-column: 1 / -1">
+                <label for="projectNotes">Notes</label>
+                <textarea id="projectNotes" placeholder="Scope, goals, stakeholders..."></textarea>
+              </div>
+              <div class="inline-actions" style="grid-column: 1 / -1">
+                <button type="button" class="primary" id="projectAddBtn">Add</button>
+                <button type="button" class="primary hidden" id="projectUpdateBtn">Update</button>
+                <button type="button" id="projectCancelBtn">Cancel</button>
+              </div>
+            </form>
+          </div>
+        </div>
+        <div class="panel">
+          <div class="inline-actions" style="margin-bottom: 12px">
+            <input type="text" id="projectSearch" placeholder="Search projects...">
+            <select id="projectStatusFilter">
+              <option value="all">All statuses</option>
+              <option value="Active">Active</option>
+              <option value="Planned">Planned</option>
+              <option value="On Hold">On Hold</option>
+              <option value="Closed">Closed</option>
+            </select>
+          </div>
+          <div id="projectList" class="stack"></div>
+        </div>
+      </section>
+
+      <!-- Tasks (list only — no kanban) -->
+      <section id="tasks-view" class="view-section hidden">
+        <div class="panel soft">
+          <h3>Quick Filters</h3>
+          <div class="grid">
+            <div>
+              <label for="ownerFilter">Filter by owner</label>
+              <input type="text" id="ownerFilter" placeholder="Owner name">
+            </div>
+            <div>
+              <label for="taskDateFilter">Filter by date</label>
+              <input type="date" id="taskDateFilter">
+            </div>
+            <div>
+              <label for="taskProjectQuickFilter">Filter by project</label>
+              <select id="taskProjectQuickFilter">
+                <option value="all">All projects</option>
+              </select>
+            </div>
+            <div>
+              <label for="taskStatusQuickFilter">Filter by status</label>
+              <select id="taskStatusQuickFilter">
+                <option value="all">All statuses</option>
+                <option value="open">Open</option>
+                <option value="in_progress">In Progress</option>
+                <option value="blocked">Blocked</option>
+                <option value="closed">Closed</option>
+                <option value="reopened">Reopened</option>
+              </select>
+            </div>
+          </div>
+        </div>
+        <div class="triple">
+          <div class="panel">
+            <h3>Task List</h3>
+            <form id="taskForm">
+              <div class="grid">
+                <div>
+                  <label for="taskProject">Project</label>
+                  <select id="taskProject"></select>
+                </div>
+                <div>
+                  <label for="taskTitle">Title</label>
+                  <input type="text" id="taskTitle" required>
+                </div>
+                <div>
+                  <label for="taskOwner">Owner</label>
+                  <input type="text" id="taskOwner">
+                </div>
+                <div style="grid-column: 1 / -1">
+                  <label for="taskDescription">Short description</label>
+                  <textarea id="taskDescription" rows="3" placeholder="Optional context for this task"></textarea>
+                </div>
+                <div>
+                  <label for="taskDueDate">Due date</label>
+                  <input type="date" id="taskDueDate">
+                </div>
+                <div>
+                  <label for="taskStatus">Status</label>
+                  <select id="taskStatus">
+                    <option value="open">Open</option>
+                    <option value="in_progress">In Progress</option>
+                    <option value="blocked">Blocked</option>
+                    <option value="closed">Closed</option>
+                    <option value="reopened">Reopened</option>
+                  </select>
+                </div>
+              </div>
+              <div class="inline-actions">
+                <button type="submit" class="primary" id="taskSubmitBtn">Add Task</button>
+                <button type="button" id="taskCancelEditBtn" style="display: none">Cancel Edit</button>
+              </div>
+            </form>
+            <div class="inline-actions" style="margin: 12px 0">
+              <input type="text" id="taskSearch" placeholder="Search tasks...">
+              <select id="taskStatusFilter">
+                <option value="all">All statuses</option>
+                <option value="open">Open</option>
+                <option value="in_progress">In Progress</option>
+                <option value="blocked">Blocked</option>
+                <option value="closed">Closed</option>
+                <option value="reopened">Reopened</option>
+              </select>
+            </div>
+            <div id="taskList" class="stack"></div>
+          </div>
+
+          <div class="panel">
+            <h3>Checklist</h3>
+            <form id="checklistForm">
+              <div class="grid">
+                <div>
+                  <label for="checklistProject">Project</label>
+                  <select id="checklistProject"></select>
+                </div>
+                <div>
+                  <label for="checklistTitle">Title</label>
+                  <input type="text" id="checklistTitle" required>
+                </div>
+                <div>
+                  <label for="checklistOwner">Owner</label>
+                  <input type="text" id="checklistOwner">
+                </div>
+                <div>
+                  <label for="checklistDueDate">Due date</label>
+                  <input type="date" id="checklistDueDate">
+                </div>
+                <div>
+                  <label for="checklistStatus">Status</label>
+                  <select id="checklistStatus">
+                    <option value="open">Open</option>
+                    <option value="closed">Closed</option>
+                    <option value="reopened">Reopened</option>
+                  </select>
+                </div>
+              </div>
+              <div class="inline-actions">
+                <button type="submit" class="primary" id="checklistSubmitBtn">Add Checklist Item</button>
+                <button type="button" id="checklistCancelEditBtn" style="display: none">Cancel Edit</button>
+              </div>
+            </form>
+            <div class="inline-actions" style="margin: 12px 0">
+              <input type="text" id="checklistSearch" placeholder="Search checklist...">
+              <select id="checklistStatusFilter">
+                <option value="all">All statuses</option>
+                <option value="open">Open</option>
+                <option value="closed">Closed</option>
+                <option value="reopened">Reopened</option>
+              </select>
+            </div>
+            <div id="checklistList" class="stack"></div>
+          </div>
+
+          <div class="panel">
+            <h3>Reminders</h3>
+            <form id="reminderForm">
+              <div class="grid">
+                <div>
+                  <label for="reminderProject">Project</label>
+                  <select id="reminderProject"></select>
+                </div>
+                <div>
+                  <label for="reminderTitle">Title</label>
+                  <input type="text" id="reminderTitle" required>
+                </div>
+                <div>
+                  <label for="reminderOwner">Owner</label>
+                  <input type="text" id="reminderOwner">
+                </div>
+                <div>
+                  <label for="reminderDueDate">Due date</label>
+                  <input type="date" id="reminderDueDate">
+                </div>
+                <div>
+                  <label for="reminderFrequency">Frequency</label>
+                  <select id="reminderFrequency">
+                    <option value="none">One-time</option>
+                    <option value="daily">Daily</option>
+                    <option value="weekly">Weekly</option>
+                    <option value="biweekly">Bi-weekly</option>
+                    <option value="monthly">Monthly</option>
+                    <option value="quarterly">Quarterly</option>
+                  </select>
+                </div>
+                <div>
+                  <label for="reminderStatus">Status</label>
+                  <select id="reminderStatus">
+                    <option value="open">Open</option>
+                    <option value="closed">Closed</option>
+                    <option value="reopened">Reopened</option>
+                  </select>
+                </div>
+                <div>
+                  <label for="reminderPriority">Priority</label>
+                  <select id="reminderPriority">
+                    <option value="Critical">Critical</option>
+                    <option value="High">High</option>
+                    <option value="Medium" selected>Medium</option>
+                    <option value="Low">Low</option>
+                  </select>
+                </div>
+              </div>
+              <div class="inline-actions">
+                <button type="submit" class="primary" id="reminderSubmitBtn">Add Reminder</button>
+                <button type="button" id="reminderCancelEditBtn" style="display: none">Cancel Edit</button>
+              </div>
+            </form>
+            <div class="inline-actions" style="margin: 12px 0">
+              <input type="text" id="reminderSearch" placeholder="Search reminders...">
+              <select id="reminderProjectFilter">
+                <option value="all">All projects</option>
+              </select>
+              <select id="reminderPriorityFilter">
+                <option value="all">All priorities</option>
+                <option value="Critical">Critical</option>
+                <option value="High">High</option>
+                <option value="Medium">Medium</option>
+                <option value="Low">Low</option>
+              </select>
+              <select id="reminderStatusFilter">
+                <option value="all">All statuses</option>
+                <option value="open">Open</option>
+                <option value="closed">Closed</option>
+                <option value="reopened">Reopened</option>
+              </select>
+            </div>
+            <div id="reminderEntityList" class="stack"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Kanban Task board -->
+      <section id="kanban-view" class="view-section hidden">
+        <div class="panel">
+          <div class="kanban-header">
+            <div>
+              <h3>Task Kanban Board</h3>
+              <p class="muted">Drag and drop tasks between columns to update status.</p>
+            </div>
+            <div>
+              <label for="kanbanProjectFilter">Kanban Project Filter</label>
+              <select id="kanbanProjectFilter"></select>
+            </div>
+          </div>
+          <div class="kanban-board">
+            <div class="kanban-column" data-status="open">
+              <div class="kanban-title">Backlog</div>
+              <div class="kanban-dropzone" id="kanban-open"></div>
+            </div>
+            <div class="kanban-column" data-status="in_progress">
+              <div class="kanban-title">In Progress</div>
+              <div class="kanban-dropzone" id="kanban-in-progress"></div>
+            </div>
+            <div class="kanban-column" data-status="blocked">
+              <div class="kanban-title">Blocked</div>
+              <div class="kanban-dropzone" id="kanban-blocked"></div>
+            </div>
+            <div class="kanban-column" data-status="closed">
+              <div class="kanban-title">Done</div>
+              <div class="kanban-dropzone" id="kanban-closed"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Risk & Matrix -->
+      <section id="risk-view" class="view-section hidden">
+        <div class="panel">
+          <div class="section-header">
+            <h3>Risk, Dependency, Escalation Matrix</h3>
+            <button type="button" class="primary icon-btn" id="showAddMatrixBtn" title="Add matrix entry">+ Add Entry</button>
+          </div>
+          <div id="matrixFormPanel" class="form-panel hidden">
+            <h4 id="matrixFormTitle">Add Entry</h4>
+            <form id="matrixForm" class="grid" onsubmit="return false">
+              <div>
+                <label for="matrixProject">Project</label>
+                <select id="matrixProject"></select>
+              </div>
+              <div>
+                <label for="matrixType">Type (interchangeable)</label>
+                <select id="matrixType">
+                  <option value="risks">Risk</option>
+                  <option value="dependencies">Dependency</option>
+                  <option value="escalations">Escalation</option>
+                </select>
+              </div>
+              <div>
+                <label for="matrixTitle">Title *</label>
+                <input type="text" id="matrixTitle" required>
+              </div>
+              <div>
+                <label for="matrixSeverity">Severity</label>
+                <select id="matrixSeverity">
+                  <option value="Low">Low</option>
+                  <option value="Medium">Medium</option>
+                  <option value="High">High</option>
+                  <option value="Critical">Critical</option>
+                </select>
+              </div>
+              <div>
+                <label for="matrixOwner">Owner</label>
+                <input type="text" id="matrixOwner">
+              </div>
+              <div>
+                <label for="matrixTargetDate">Target date</label>
+                <input type="date" id="matrixTargetDate">
+              </div>
+              <div style="grid-column: 1 / -1">
+                <label for="matrixMitigation">Mitigation / action</label>
+                <textarea id="matrixMitigation"></textarea>
+              </div>
+              <div class="inline-actions" style="grid-column: 1 / -1">
+                <button type="button" class="primary" id="matrixAddBtn">Add</button>
+                <button type="button" class="primary hidden" id="matrixUpdateBtn">Update</button>
+                <button type="button" id="matrixCancelBtn">Cancel</button>
+              </div>
+            </form>
+          </div>
+        </div>
+        <div class="panel">
+          <div class="inline-actions" style="margin-bottom: 12px">
+            <input type="text" id="riskSearch" placeholder="Search matrix entries...">
+            <select id="riskSeverityFilter">
+              <option value="all">All severities</option>
+              <option value="Low">Low</option>
+              <option value="Medium">Medium</option>
+              <option value="High">High</option>
+              <option value="Critical">Critical</option>
+            </select>
+          </div>
+        </div>
+        <div class="triple">
+          <div class="panel soft">
+            <h3>Risks</h3>
+            <div id="riskList" class="stack"></div>
+          </div>
+          <div class="panel soft">
+            <h3>Dependencies</h3>
+            <div id="dependencyList" class="stack"></div>
+          </div>
+          <div class="panel soft">
+            <h3>Escalations</h3>
+            <div id="escalationList" class="stack"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Meetings -->
+      <section id="meetings-view" class="view-section hidden">
+        <div class="panel">
+          <div class="section-header">
+            <h3>Meeting Minutes</h3>
+            <button type="button" class="primary icon-btn" id="showAddMeetingBtn" title="Add meeting minutes">+</button>
+          </div>
+          <div id="meetingFormPanel" class="form-panel hidden">
+            <h4 id="meetingFormTitle">New Meeting Minutes</h4>
+            <form id="meetingForm" class="grid" onsubmit="return false">
+              <div>
+                <label for="meetingProject">Project</label>
+                <select id="meetingProject"></select>
+              </div>
+              <div>
+                <label for="meetingTitle">Meeting title *</label>
+                <input type="text" id="meetingTitle" required>
+              </div>
+              <div>
+                <label for="meetingDate">Date</label>
+                <input type="date" id="meetingDate">
+              </div>
+              <div style="grid-column: 1 / -1">
+                <label for="meetingParticipants">Participants</label>
+                <input type="text" id="meetingParticipants" placeholder="Comma-separated names">
+              </div>
+              <div style="grid-column: 1 / -1">
+                <label for="meetingFacilitator">Facilitator</label>
+                <input type="text" id="meetingFacilitator" placeholder="Meeting owner / facilitator">
+              </div>
+              <div style="grid-column: 1 / -1" class="ai-panel inner">
+                <label for="meetingRawNotes">Raw notes (for AI)</label>
+                <textarea id="meetingRawNotes" rows="5" placeholder="Paste rough notes — decisions, discussions, action items with owners. AI will structure these into agenda, discussion, and actions below."></textarea>
+                <div class="inline-actions" style="margin-top: 10px">
+                  <button type="button" class="primary" id="generateMomBtn">✦ Generate MOM with AI</button>
+                  <span id="momAiHint" class="muted small"></span>
+                </div>
+                <div id="momAiResult" class="ai-result hidden"></div>
+              </div>
+              <div style="grid-column: 1 / -1">
+                <label for="meetingAgenda">Agenda</label>
+                <textarea id="meetingAgenda"></textarea>
+              </div>
+              <div style="grid-column: 1 / -1">
+                <label for="meetingNotes">Discussion notes</label>
+                <textarea id="meetingNotes"></textarea>
+              </div>
+              <div style="grid-column: 1 / -1">
+                <label for="meetingActions">Action items</label>
+                <textarea id="meetingActions"></textarea>
+              </div>
+              <div class="inline-actions" style="grid-column: 1 / -1">
+                <button type="button" class="primary" id="meetingSaveBtn">Save Minutes</button>
+                <button type="button" id="meetingCancelBtn">Cancel</button>
+              </div>
+            </form>
+            <p id="meetingSaveResult" class="muted" style="margin-top: 12px"></p>
+          </div>
+          <div id="meetingListWrap">
+            <div id="meetingList" class="stack"></div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+  <!-- Logout confirmation modal -->
+  <div class="logout-overlay" id="logoutOverlay">
+    <div class="logout-modal">
+      <div class="logout-icon">⏻</div>
+      <h3>Sign out?</h3>
+      <p>You'll be returned to the login page.<br/>Any unsaved changes will be lost.</p>
+      <div class="modal-actions">
+        <button class="btn-stay" onclick="cancelLogout()">Stay here</button>
+        <button class="btn-signout" onclick="doLogout()">Yes, sign out</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    function confirmLogout() {
+      document.getElementById('logoutOverlay').classList.add('show');
+    }
+    function cancelLogout() {
+      document.getElementById('logoutOverlay').classList.remove('show');
+    }
+    function doLogout() {
+      window.location.href = '/logout';
+    }
+    document.getElementById('logoutOverlay').addEventListener('click', function(e) {
+      if (e.target === this) cancelLogout();
+    });
+  </script>
+  <script src="app.js"></script>
+</body>
+</html>

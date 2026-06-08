@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>PM Hub V2 — Sign In</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css"/>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: #eef2ff;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1.5rem;
+    }
+
+    .wrap {
+      display: flex;
+      width: 100%;
+      max-width: 860px;
+      min-height: 520px;
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: 0 8px 40px rgba(28, 63, 170, 0.13);
+    }
+
+    /* ── Mobile responsive ── */
+    @media (max-width: 768px) {
+      body {
+        padding: 0;
+        align-items: stretch;
+        background: #f4f7ff;
+        min-height: 100vh;
+      }
+      .wrap {
+        flex-direction: column;
+        border-radius: 0;
+        box-shadow: none;
+        min-height: 100vh;
+        max-width: 100%;
+      }
+      /* Completely hide the blue left panel on mobile */
+      .panel-left { display: none !important; }
+      .panel-right {
+        flex: 1;
+        width: 100%;
+        padding: 3rem 1.5rem 2rem;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        background: #f4f7ff;
+      }
+      .metric-pills { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    /* ── Left panel ── */
+    .panel-left {
+      width: 44%;
+      background: linear-gradient(160deg, #1c3faa 0%, #3b5bdb 65%, #4c6ef5 100%);
+      padding: 2.5rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      position: relative;
+      overflow: hidden;
+    }
+    .blob  { position:absolute; right:-40px; top:20px;   width:170px; height:170px; background:rgba(255,255,255,0.10); border-radius:50%; }
+    .blob2 { position:absolute; right:40px;  bottom:-40px; width:110px; height:110px; background:rgba(255,255,255,0.07); border-radius:50%; }
+    .blob3 { position:absolute; left:-20px;  bottom:80px;  width:80px;  height:80px;  background:rgba(255,255,255,0.06); border-radius:50%; }
+
+    .logo-row { display:flex; align-items:center; gap:10px; margin-bottom:2rem; position:relative; z-index:1; }
+    .logo-box  { width:38px; height:38px; background:rgba(255,255,255,0.18); border-radius:8px; display:flex; align-items:center; justify-content:center; }
+    .logo-box i { font-size:18px; color:#fff; }
+    .logo-text  { font-size:16px; font-weight:500; color:#fff; }
+    .logo-sub   { font-size:11px; color:rgba(255,255,255,0.55); margin-top:1px; }
+
+    .brand { position:relative; z-index:1; }
+    .brand h1 { font-family:'DM Serif Display',serif; font-size:28px; color:#fff; font-weight:400; line-height:1.25; margin-bottom:.75rem; }
+    .brand h1 em { font-style:italic; color:rgba(255,255,255,0.72); }
+    .brand p  { font-size:13px; color:rgba(255,255,255,0.68); line-height:1.65; font-weight:300; }
+
+    .feats { position:relative; z-index:1; }
+    .feat  { display:flex; align-items:center; gap:9px; margin-bottom:.6rem; }
+    .feat-dot { width:6px; height:6px; border-radius:50%; background:rgba(255,255,255,0.45); flex-shrink:0; }
+    .feat span { font-size:12px; color:rgba(255,255,255,0.72); font-weight:300; }
+
+    /* ── Right panel ── */
+    .panel-right {
+      flex: 1;
+      background: #f4f7ff;
+      padding: 2.75rem 2.5rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .form-head { margin-bottom: 1.75rem; }
+    .eyebrow   { font-size:11px; color:#3b5bdb; text-transform:uppercase; letter-spacing:2px; font-weight:500; margin-bottom:.4rem; }
+    .form-head h2 { font-family:'DM Serif Display',serif; font-size:22px; color:#1a1f3a; font-weight:400; }
+    .form-head p  { font-size:13px; color:#7a8299; margin-top:.3rem; }
+
+    .field { margin-bottom: 1.1rem; }
+    .field label { display:block; font-size:11px; color:#5a6280; text-transform:uppercase; letter-spacing:1.5px; font-weight:500; margin-bottom:.45rem; }
+
+    .input-wrap { position: relative; }
+    .input-wrap i.ico { position:absolute; left:11px; top:50%; transform:translateY(-50%); font-size:15px; color:#a0a8c0; pointer-events:none; }
+    .input-wrap input {
+      width: 100%;
+      padding: 10px 12px 10px 35px;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 14px;
+      border: 1px solid #d4daf0;
+      border-radius: 8px;
+      background: #fff;
+      color: #1a1f3a;
+      outline: none;
+      transition: border-color .2s, box-shadow .2s;
+    }
+    .input-wrap input:focus { border-color:#3b5bdb; box-shadow:0 0 0 3px rgba(59,91,219,.12); }
+    .input-wrap input::placeholder { color:#b8bdd4; }
+
+    .eye-btn { position:absolute; right:10px; top:50%; transform:translateY(-50%); background:none; border:none; cursor:pointer; color:#a0a8c0; padding:2px; font-size:15px; }
+
+    .msg {
+      padding: 9px 12px;
+      border-radius: 8px;
+      font-size: 13px;
+      margin-bottom: .9rem;
+      display: none;
+      background: #fef0f0;
+      color: #c0392b;
+      border: 1px solid #f5c6c6;
+    }
+
+    .btn-login {
+      width: 100%;
+      padding: 11px;
+      background: linear-gradient(90deg, #1c3faa, #3b5bdb);
+      color: #fff;
+      border: none;
+      border-radius: 8px;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 14px;
+      font-weight: 500;
+      cursor: pointer;
+      letter-spacing: .4px;
+      transition: opacity .2s, transform .1s;
+      margin-top: .25rem;
+    }
+    .btn-login:hover  { opacity: .88; }
+    .btn-login:active { transform: scale(.99); }
+
+    .divider { display:flex; align-items:center; gap:10px; margin:1.1rem 0; }
+    .divider hr   { flex:1; border:none; border-top:1px solid #e2e8f5; }
+    .divider span { font-size:11px; color:#aab0c8; }
+
+    .metric-pills { display:grid; grid-template-columns:repeat(4,1fr); gap:8px; }
+    .pill     { padding:8px 6px; border-radius:8px; text-align:center; }
+    .pill-num { font-size:16px; font-weight:500; color:#1a1f3a; }
+    .pill-lbl { font-size:10px; color:#7a8299; margin-top:2px; }
+    .pill.b { background:#eef2ff; }
+    .pill.y { background:#fffbe6; }
+    .pill.p { background:#fdf4ff; }
+    .pill.g { background:#f0faf5; }
+
+    .footer-note { font-size:11px; color:#aab0c8; text-align:center; margin-top:1.25rem; }
+  </style>
+</head>
+<body>
+
+<div class="wrap">
+
+  <!-- Left panel -->
+  <div class="panel-left">
+    <div class="blob"></div>
+    <div class="blob2"></div>
+    <div class="blob3"></div>
+
+    <div>
+      <div class="logo-row">
+        <div class="logo-box"><i class="ti ti-layout-dashboard" aria-hidden="true"></i></div>
+        <div>
+          <div class="logo-text">PM Hub</div>
+          <div class="logo-sub">Project Management Suite</div>
+        </div>
+      </div>
+      <div class="brand">
+        <h1>Your Portfolio<br><em>Command Center</em></h1>
+        <p>Instant project visibility, priorities, and recurring follow-up rhythm — all in one place.</p>
+      </div>
+    </div>
+
+    <div class="feats">
+      <div class="feat"><div class="feat-dot"></div><span>Dashboard · Projects · Tasks</span></div>
+      <div class="feat"><div class="feat-dot"></div><span>Kanban Task Board</span></div>
+      <div class="feat"><div class="feat-dot"></div><span>Risk &amp; Matrix Tracking</span></div>
+      <div class="feat"><div class="feat-dot"></div><span>Import / Export JSON &amp; CSV</span></div>
+    </div>
+  </div>
+
+  <!-- Right panel -->
+  <div class="panel-right">
+    <div class="form-head">
+      <div class="eyebrow">Welcome back</div>
+      <h2>Sign in to PM Hub</h2>
+      <p>Enter your credentials to access your dashboard</p>
+    </div>
+
+    <!-- Error message (shown on ?error=1) -->
+    <div class="msg" id="msg">Invalid username or password. Please try again.</div>
+
+    <!-- Real POST form -->
+    <form method="POST" action="/login">
+      <div class="field">
+        <label>Username</label>
+        <div class="input-wrap">
+          <i class="ti ti-user ico" aria-hidden="true"></i>
+          <input type="text" name="username" id="username" placeholder="Enter username" autocomplete="username" required/>
+        </div>
+      </div>
+
+      <div class="field">
+        <label>Password</label>
+        <div class="input-wrap">
+          <i class="ti ti-lock ico" aria-hidden="true"></i>
+          <input type="password" name="password" id="password" placeholder="Enter password" autocomplete="current-password" required/>
+          <button type="button" class="eye-btn" id="togglePwd" aria-label="Toggle password visibility">
+            <i class="ti ti-eye" id="eyeIcon" aria-hidden="true"></i>
+          </button>
+        </div>
+      </div>
+
+      <button type="submit" class="btn-login">Sign in to Dashboard →</button>
+    </form>
+
+    <div class="divider"><hr><span>your workspace at a glance</span><hr></div>
+
+    <div class="metric-pills">
+      <div class="pill b"><div class="pill-num">6</div><div class="pill-lbl">Projects</div></div>
+      <div class="pill y"><div class="pill-num">0</div><div class="pill-lbl">Overdue</div></div>
+      <div class="pill p"><div class="pill-num">4</div><div class="pill-lbl">Tasks</div></div>
+      <div class="pill g"><div class="pill-num">0</div><div class="pill-lbl">Risks</div></div>
+    </div>
+
+    <p class="footer-note">Secured · PM Hub V2 · Auto-save enabled</p>
+  </div>
+
+</div>
+
+<script>
+  // Show error message if redirected back with ?error=1
+  if (window.location.search.includes('error=1')) {
+    document.getElementById('msg').style.display = 'block';
+  }
+
+  // Toggle password visibility
+  document.getElementById('togglePwd').addEventListener('click', function () {
+    const p = document.getElementById('password');
+    const ic = document.getElementById('eyeIcon');
+    if (p.type === 'password') {
+      p.type = 'text';
+      ic.className = 'ti ti-eye-off';
+    } else {
+      p.type = 'password';
+      ic.className = 'ti ti-eye';
+    }
+  });
+</script>
+
+</body>
+</html>
